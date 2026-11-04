@@ -1,0 +1,67 @@
+package ru.vk.myproject.ui
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.MenuItem
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import com.google.android.material.navigation.NavigationView
+import ru.vk.myproject.R
+import ru.vk.myproject.databinding.FragmentMainBinding
+import ru.vk.myproject.viewmodel.MainViewModel
+
+class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener {
+    private var _binding: FragmentMainBinding? = null
+    private val binding
+        get() = _binding
+            ?: throw IllegalStateException("Binding for FragmentMainBinding must not be null")
+    private lateinit var drawerLayout: DrawerLayout
+    private lateinit var navigationView: NavigationView
+
+    private val viewModel: MainViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentMainBinding.inflate(inflater, container, false)
+
+        return binding.root
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        _binding = null
+    }
+
+    override fun onNavigationItemSelected(item: MenuItem): Boolean {
+        navigationView = requireActivity().findViewById(R.id.navigationView)
+        navigationView.setNavigationItemSelectedListener(this)
+        drawerLayout = requireActivity().findViewById(R.id.appDrawerLayout)
+
+        when (item.itemId) {
+            R.id.contentProviderItemMenu -> {
+
+                drawerLayout.closeDrawer(GravityCompat.START)
+                return true
+            }
+            R.id.settingsItemMenu -> {
+                findNavController().navigate(R.id.action_mainFragment_to_settingsFragment)
+                drawerLayout.closeDrawer(GravityCompat.START)
+                return true
+            }
+
+
+            else -> return false
+        }
+    }
+}

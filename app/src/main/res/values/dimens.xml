@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="is_0dp">0dp</dimen>
+    <dimen name="is_2dp">2dp</dimen>
+    <dimen name="is_4dp">4dp</dimen>
+    <dimen name="is_8dp">8dp</dimen>
+    <dimen name="is_16dp">16dp</dimen>
+    <dimen name="is_22dp">22dp</dimen>
+    <dimen name="is_24dp">24dp</dimen>
+    <dimen name="is_30dp">30dp</dimen>
+    <dimen name="is_48dp">48dp</dimen>
+    <dimen name="is_100dp">100dp</dimen>
+
+    <dimen name="size_11sp">11sp</dimen>
+    <dimen name="size_12sp">12sp</dimen>
+    <dimen name="size_16sp">16sp</dimen>
+    <dimen name="size_22sp">22sp</dimen>
+</resources>
