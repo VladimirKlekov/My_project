@@ -2,14 +2,29 @@ package ru.vk.myproject.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 import ru.vk.myproject.repository.SettingsRepositoryImpl
 
 class SettingsViewModel(
     context: Application
 ) : AndroidViewModel(context) {
-    private val repository = SettingsRepositoryImpl()
+    private val repository = SettingsRepositoryImpl(context)
 
-    fun themeColorSelection(nameTheme: String){
+    val checkTheme: LiveData<Boolean>
+        get() = repository.checkTheme
+
+    init {
+        viewModelScope.launch {
+            repository.checkTheme()
+        }
+    }
+
+    fun themeColorSelection(theme:Int){
+        viewModelScope.launch {
+            repository.themeColorSelection(theme)
+        }
 
     }
 }

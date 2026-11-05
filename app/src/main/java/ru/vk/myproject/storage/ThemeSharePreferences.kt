@@ -15,10 +15,11 @@ class ThemeSharePreferences private constructor(){
         }
     }
 
-    val theme: String?
-        get() = preferences.getString("ACCESS_TOKEN", null)
 
-    fun storeAccessToken(accessToken: String) {
-        preferences.edit().putString("ACCESS_TOKEN", accessToken).apply()
+    val theme: Int
+        get() = preferences.getInt("SELECTED_THEME", 0)
+
+    fun storeTheme(theme:Int) {
+        preferences.edit().putInt("SELECTED_THEME", theme).apply()
     }
 }

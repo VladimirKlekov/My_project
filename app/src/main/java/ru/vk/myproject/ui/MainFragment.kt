@@ -34,8 +34,16 @@ class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentMainBinding.inflate(inflater, container, false)
+        forNavigationMenu()
 
         return binding.root
+    }
+
+    private fun forNavigationMenu(){
+        navigationView = requireActivity().findViewById(R.id.navigationView)
+        navigationView.setNavigationItemSelectedListener(this)
+        drawerLayout= requireActivity().findViewById(R.id.appDrawerLayout)
+
     }
 
     override fun onDestroy() {
@@ -44,9 +52,6 @@ class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        navigationView = requireActivity().findViewById(R.id.navigationView)
-        navigationView.setNavigationItemSelectedListener(this)
-        drawerLayout = requireActivity().findViewById(R.id.appDrawerLayout)
 
         when (item.itemId) {
             R.id.contentProviderItemMenu -> {

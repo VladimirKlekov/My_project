@@ -14,7 +14,6 @@
         android:gravity="center_horizontal"
         android:padding="@dimen/is_4dp"
         android:text="@string/settings"
-        android:textColor="@color/black"
         android:textSize="@dimen/size_16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -36,8 +35,9 @@
         android:layout_margin="@dimen/is_4dp"
         android:padding="@dimen/is_4dp"
         android:text="@string/choosing_color_theme"
-        android:textColor="@color/teal_700"
+        android:textColor="?android:attr/textColorPrimary"
         android:textSize="@dimen/size_16sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/titleTextView" />
@@ -53,15 +53,17 @@
         app:layout_constraintTop_toBottomOf="@+id/titleThemeTextView" />
 
     <CheckedTextView
+
         android:id="@+id/lightThemeCheckedTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/is_4dp"
-        android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
+        android:drawableEnd="?android:attr/listChoiceIndicatorMultiple"
+        android:checkMarkTint="?attr/colorControlNormal"
+        android:textColor="?android:attr/textColorPrimary"
         android:gravity="center_vertical"
         android:padding="@dimen/is_4dp"
         android:text="@string/light_theme"
-        android:textColor="@color/black"
         android:textSize="@dimen/size_16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -82,11 +84,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/is_4dp"
-        android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
+        android:drawableEnd="?android:attr/listChoiceIndicatorMultiple"
+        android:checkMarkTint="?attr/colorControlNormal"
+        android:textColor="?android:attr/textColorPrimary"
         android:gravity="center_vertical"
         android:padding="@dimen/is_4dp"
         android:text="@string/dark_theme"
-        android:textColor="@color/black"
         android:textSize="@dimen/size_16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -100,6 +103,17 @@
         android:background="@color/gray"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/darkThemeCheckedTextView" />
+        app:layout_constraintTop_toBottomOf="@+id/darkThemeCheckedTextView"/>
+
+    <Button
+        android:id="@+id/exitButton"
+        style="@style/AppTheme.Button"
+        android:layout_width="@dimen/is_100dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:text="@string/exit" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

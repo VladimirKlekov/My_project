@@ -10,5 +10,6 @@
     <string name="choosing_color_theme">Choosing a color theme</string>
     <string name="light_theme">A light theme</string>
     <string name="dark_theme">A dark theme</string>
+    <string name="exit">Exit</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
