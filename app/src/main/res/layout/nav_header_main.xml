@@ -10,7 +10,6 @@
         android:layout_height="wrap_content"
         android:padding="@dimen/is_16dp"
         android:text="@string/nav_menu"
-        android:textColor="@color/gold_one"
         android:gravity="center_horizontal"
         android:textSize="@dimen/size_16sp"
         app:layout_constraintTop_toTopOf="parent"

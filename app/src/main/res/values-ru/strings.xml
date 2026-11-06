@@ -12,4 +12,6 @@
     <string name="light_theme">Светлая тема</string>
     <string name="dark_theme">Темная тема</string>
     <string name="exit">Выйти</string>
+    <string name="menu">Меню</string>
+    <string name="exit_app">Выйти из приложения</string>
 </resources>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="AppTheme.Light" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+    <style name="AppTheme.Light" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/purple_500</item>
         <item name="colorSecondary">@color/teal_200</item>
         <item name="android:windowBackground">@color/white</item>
         <item name="android:textColorPrimary">@color/black</item>
     </style>
 
-    <style name="AppTheme.Dark" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+    <style name="AppTheme.Dark" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/purple_200</item>
         <item name="colorSecondary">@color/teal_200</item>
         <item name="android:windowBackground">@color/black</item>
@@ -24,18 +24,35 @@
         <item name="android:textColor">@android:color/white</item>
         <item name="iconTint">@android:color/white</item>
         <!-- Скругление углов (чем больше dp, тем круглее кнопка) -->
-        <item name="cornerRadius">16dp</item>
+        <item name="cornerRadius">@dimen/is_16dp</item>
         <!-- Внутренние отступы -->
         <item name="android:paddingTop">14dp</item>
-        <item name="android:paddingBottom">14dp</item>
+        <item name="android:paddingBottom">@dimen/is_14dp</item>
         <!-- Стиль текста -->
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">@dimen/size_12sp</item>
         <item name="android:letterSpacing">0.03</item>
         <!-- Эффект нажатия (Ripple) -->
         <item name="rippleColor">?attr/colorOnPrimary</item>
         <!-- Высота тени (elevation) -->
-        <item name="elevation">4dp</item>
+        <item name="elevation">@dimen/is_4dp</item>
     </style>
+
+    <style name="AppTheme.ButtonAppBar" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/basic</item>
+        <item name="android:background">@drawable/frame_for_button</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="iconTint">@color/gold_one</item>
+        <item name="iconGravity">textStart</item>
+        <item name="cornerRadius">@dimen/is_16dp</item>
+        <item name="android:paddingTop">@dimen/is_8dp</item>
+        <item name="android:paddingBottom">@dimen/is_8dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/size_12sp</item>
+        <item name="android:letterSpacing">0.03</item>
+        <item name="rippleColor">?attr/colorOnPrimary</item>
+        <item name="elevation">@dimen/is_4dp</item>
+    </style>
+
 
 </resources>

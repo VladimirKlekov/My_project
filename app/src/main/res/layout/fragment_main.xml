@@ -5,9 +5,10 @@
     android:layout_height="match_parent"
     tools:context=".ui.MainFragment">
 
-    <TextView
+    <include
+        android:id="@+id/containerTopAppBar"
+        layout="@layout/top_app_bar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="Hello" />
+        android:layout_height="wrap_content" />
 
 </FrameLayout>

@@ -4,6 +4,7 @@
     <dimen name="is_2dp">2dp</dimen>
     <dimen name="is_4dp">4dp</dimen>
     <dimen name="is_8dp">8dp</dimen>
+    <dimen name="is_14dp">14dp</dimen>
     <dimen name="is_16dp">16dp</dimen>
     <dimen name="is_22dp">22dp</dimen>
     <dimen name="is_24dp">24dp</dimen>
