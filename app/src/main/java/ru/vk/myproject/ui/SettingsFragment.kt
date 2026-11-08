@@ -7,22 +7,29 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.navigation.NavigationView
+import dagger.hilt.android.AndroidEntryPoint
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentSettingsBinding
 import ru.vk.myproject.viewmodel.SettingsViewModel
 
+
+@AndroidEntryPoint
 class SettingsFragment : Fragment() {
     private var _binding: FragmentSettingsBinding? = null
     private val binding
         get() = _binding
             ?: throw IllegalStateException("Binding for FragmentMainBinding must not be null")
     private val viewModel: SettingsViewModel by viewModels()
+    private lateinit var navigationView: NavigationView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentSettingsBinding.inflate(inflater, container, false)
+        navigationView = requireActivity().findViewById(R.id.navigationView)
+
         themeColorSelection()
 
         return binding.root
@@ -45,6 +52,11 @@ class SettingsFragment : Fragment() {
         }
     }
 
+    private fun hideNavigationView(){
+        navigationView = requireActivity().findViewById(R.id.navigationView)
+        navigationView.visibility = View.GONE
+
+    }
     private fun themeColorSelection() {
         viewModel.checkTheme.observe(viewLifecycleOwner) {
             if (it == true) {

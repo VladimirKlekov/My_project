@@ -7,6 +7,8 @@
     <string name="calendar">Calendar</string>
     <string name="alarm_clock">Alarm clock</string>
     <string name="settings">Setting</string>
+    <string name="system_settings">System setting</string>
+    <string name="file_provider">File provider</string>
     <string name="choosing_color_theme">Choosing a color theme</string>
     <string name="light_theme">A light theme</string>
     <string name="dark_theme">A dark theme</string>

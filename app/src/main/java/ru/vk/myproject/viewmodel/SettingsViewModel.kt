@@ -4,10 +4,14 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import ru.vk.myproject.repository.SettingsRepositoryImpl
+import javax.inject.Inject
 
-class SettingsViewModel(
+
+@HiltViewModel
+class SettingsViewModel @Inject constructor(
     context: Application
 ) : AndroidViewModel(context) {
     private val repository = SettingsRepositoryImpl(context)

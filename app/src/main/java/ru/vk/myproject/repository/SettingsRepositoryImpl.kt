@@ -5,8 +5,11 @@ import androidx.lifecycle.MutableLiveData
 import ru.vk.myproject.R
 import ru.vk.myproject.interfeses.SettingsRepository
 import ru.vk.myproject.storage.ThemeSharePreferences
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class SettingsRepositoryImpl(context: Context) : SettingsRepository {
+@Singleton
+class SettingsRepositoryImpl @Inject constructor(context: Context) : SettingsRepository {
 
 
     private val themePreferences: ThemeSharePreferences = ThemeSharePreferences.create(context)

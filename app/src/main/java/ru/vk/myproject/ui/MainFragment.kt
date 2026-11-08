@@ -11,11 +11,12 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.navigation.NavigationView
+import dagger.hilt.android.AndroidEntryPoint
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentMainBinding
 import ru.vk.myproject.viewmodel.MainViewModel
 
-
+@AndroidEntryPoint
 class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener {
     private var _binding: FragmentMainBinding? = null
     private val binding
@@ -69,6 +70,7 @@ class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener
 
         when (item.itemId) {
             R.id.contentProviderItemMenu -> {
+                findNavController().navigate(R.id.action_mainFragment_to_contentProviderMenuFragment)
                 drawerLayout.closeDrawer(GravityCompat.START)
                 return true
             }

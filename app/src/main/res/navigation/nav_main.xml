@@ -13,6 +13,9 @@
         <action
             android:id="@+id/action_mainFragment_to_settingsFragment"
             app:destination="@id/settingsFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_contentProviderMenuFragment"
+            app:destination="@id/contentProviderMenuFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
@@ -23,4 +26,14 @@
             android:id="@+id/action_settingsFragment_to_mainFragment"
             app:destination="@id/mainFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/contactsFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.ContactsFragment"
+        android:label="fragment_contacts"
+        tools:layout="@layout/fragment_contacts" />
+    <fragment
+        android:id="@+id/contentProviderMenuFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.ContentProviderMenuFragment"
+        android:label="fragment_content_provider_menu"
+        tools:layout="@layout/fragment_content_provider_menu" />
 </navigation>

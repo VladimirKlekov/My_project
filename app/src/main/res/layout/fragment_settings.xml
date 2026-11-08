@@ -11,22 +11,27 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/is_4dp"
-        android:gravity="center_horizontal"
-        android:padding="@dimen/is_4dp"
+        android:padding="@dimen/is_8dp"
+        android:background="@drawable/main_fon"
         android:text="@string/settings"
-        android:textSize="@dimen/size_16sp"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textColor="@color/bright_green"
+        android:gravity="center"
+        android:textSize="26sp"
+        android:shadowRadius="2"
+        android:shadowDx="5"
+        android:shadowDy="5"
+        android:shadowColor="@color/gold_one"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
-    <View
-        android:id="@+id/divider"
-        android:layout_width="@dimen/is_0dp"
-        android:layout_height="@dimen/is_2dp"
-        android:background="@color/gold_one"
-        app:layout_constraintEnd_toEndOf="parent"
+    <Space
+        android:id="@+id/spaceTitle"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/is_16dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/titleTextView" />
+        app:layout_constraintTop_toBottomOf="@id/titleTextView"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
     <TextView
         android:id="@+id/titleThemeTextView"
@@ -40,7 +45,7 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/titleTextView" />
+        app:layout_constraintTop_toBottomOf="@+id/spaceTitle" />
 
     <View
         android:id="@+id/divider1"

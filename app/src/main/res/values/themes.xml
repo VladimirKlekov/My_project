@@ -54,5 +54,12 @@
         <item name="elevation">@dimen/is_4dp</item>
     </style>
 
-
+    <style name="AppTheme.NavigationView" parent="ThemeOverlay.Material3.NavigationView">
+        <item name="backgroundTint">@color/basic</item>
+        <item name="itemTextColor">@color/basic</item>
+        <item name="background">@color/basic</item>
+        <item name="colorPrimary">@color/gold_two</item>
+        <item name="colorSecondary">@color/gold_two</item>
+        <item name="android:windowBackground">@color/gold_two</item>
+    </style>
 </resources>
