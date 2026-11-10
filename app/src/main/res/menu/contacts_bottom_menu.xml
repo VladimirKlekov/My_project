@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/contactsItemMenu"
+        android:icon="@drawable/ic_contact_24"
+        android:title="@string/contacts"  />
+    <item
+        android:id="@+id/searchItemMenu"
+        android:icon="@drawable/ic_search_contact_24"
+        android:title="@string/search" />
+    <item
+        android:id="@+id/addContactItemMenu"
+        android:icon="@drawable/ic_add_contact_24"
+        android:title="@string/create_contact" />
+</menu>

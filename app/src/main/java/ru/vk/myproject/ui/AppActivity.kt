@@ -1,9 +1,14 @@
 package ru.vk.myproject.ui
 
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
@@ -21,6 +26,22 @@ class AppActivity : AppCompatActivity() {
             ?: throw IllegalStateException("Binding for ActivityMainBinding must not be null")
     private lateinit var themePreferences: ThemeSharePreferences
 
+    private val requestPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
+            val readGranted = permissions[Manifest.permission.READ_CONTACTS] ?: false
+            val writeGranted = permissions[Manifest.permission.WRITE_CONTACTS] ?: false
+
+            when {
+                readGranted && writeGranted -> {
+                    Toast.makeText(this, getString(R.string.permission_granted), Toast.LENGTH_SHORT).show()
+                }
+                else -> {
+                    Toast.makeText(this, getString(R.string.permission_denied), Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         themePreferences = ThemeSharePreferences.create(this)
         setTheme(themePreferences.theme)
@@ -29,10 +50,11 @@ class AppActivity : AppCompatActivity() {
         _binding = ActivityAppBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        checkAndRequestContactsPermissions()
         hideNavigationViewInFragments()
 
-
     }
+
 
     private fun hideNavigationViewInFragments() {
         val navHostFragment = supportFragmentManager
@@ -54,6 +76,36 @@ class AppActivity : AppCompatActivity() {
             }
         }
     }
+    private fun checkAndRequestContactsPermissions() {
+        val readPermission = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.READ_CONTACTS
+        )
+        val writePermission = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.WRITE_CONTACTS
+        )
+
+        val permissionsToRequest = mutableListOf<String>()
+
+        if (readPermission != PackageManager.PERMISSION_GRANTED) {
+            permissionsToRequest.add(Manifest.permission.READ_CONTACTS)
+        }
+        if (writePermission != PackageManager.PERMISSION_GRANTED) {
+            permissionsToRequest.add(Manifest.permission.WRITE_CONTACTS)
+        }
+
+        if (permissionsToRequest.isNotEmpty()) {
+            // Запрашиваем недостающие разрешения
+            requestPermissionLauncher.launch(permissionsToRequest.toTypedArray())
+        } else {
+            // Разрешения уже были выданы ранее
+
+        }
+    }
+
+
+
 
 
     override fun onDestroy() {

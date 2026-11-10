@@ -6,7 +6,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import dagger.hilt.android.AndroidEntryPoint
+import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentContentProviderMenuBinding
 import ru.vk.myproject.viewmodel.ContentProviderMenuViewModel
 
@@ -28,6 +30,18 @@ class ContentProviderMenuFragment : Fragment() {
         _binding = FragmentContentProviderMenuBinding.inflate(inflater, container, false)
 
         return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.exitButton.setOnClickListener {
+            findNavController().navigate(R.id.action_contentProviderMenuFragment_to_mainFragment)
+        }
+
+        binding.contactsButton.setOnClickListener {
+            findNavController().navigate(R.id.action_contentProviderMenuFragment_to_contactsFragment)
+
+        }
     }
 
     override fun onDestroy() {

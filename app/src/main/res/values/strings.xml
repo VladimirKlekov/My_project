@@ -15,4 +15,11 @@
     <string name="exit">Exit</string>
     <string name="menu">Menu</string>
     <string name="exit_app">Log out of the app</string>
+    <string name="search">Search</string>
+    <string name="create_contact">To create</string>
+    <string name="avatar">Avatar</string>
+    <string name="permission_granted">Permission granted</string>
+    <string name="permission_denied">Permission denied</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

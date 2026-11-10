@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     id("dagger.hilt.android.plugin")
     id("com.google.devtools.ksp")
+    id("androidx.navigation.safeargs.kotlin")
 }
 
 android {
@@ -56,4 +57,5 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp("com.google.dagger:hilt-android-compiler:2.60.1")
+    implementation("io.coil-kt:coil:1.4.0")
 }

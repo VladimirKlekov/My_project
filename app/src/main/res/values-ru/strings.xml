@@ -16,4 +16,9 @@
     <string name="exit">Выйти</string>
     <string name="menu">Меню</string>
     <string name="exit_app">Выйти из приложения</string>
+    <string name="search">Поиск</string>
+    <string name="create_contact">Создать</string>
+    <string name="avatar">Аватар контакта</string>
+    <string name="permission_granted">Разрешение предоставлено</string>
+    <string name="permission_denied">Разрешение отклонено</string>
 </resources>
