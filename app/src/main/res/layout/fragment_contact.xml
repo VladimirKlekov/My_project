@@ -1,14 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/gray"
     tools:context=".ui.contentsprovider.ContactFragment">
 
-    <!-- TODO: Update blank fragment layout -->
     <TextView
+        android:id="@+id/titleTextView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/is_4dp"
+        android:background="@drawable/main_fon"
+        android:gravity="center"
+        android:padding="@dimen/is_8dp"
+        android:shadowColor="@color/gold_one"
+        android:shadowDx="5"
+        android:shadowDy="5"
+        android:shadowRadius="2"
+        android:text="@string/contact_information"
+        android:textColor="@color/bright_green"
+        android:textSize="26sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-</FrameLayout>
+    <Space
+        android:id="@+id/spaceTitle"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/is_16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleTextView" />
+
+
+    <ImageView
+        android:id="@+id/avatarImageView"
+        android:layout_width="@dimen/is_100dp"
+        android:layout_height="@dimen/is_100dp"
+        android:background="@color/transparent"
+        android:contentDescription="@string/avatar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/spaceTitle"
+        app:srcCompat="@drawable/ic_contact_24" />
+
+    <TextView
+        android:id="@+id/nameTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:gravity="start"
+        android:padding="@dimen/is_8dp"
+        android:text=""
+        android:textColor="@color/white"
+        android:textSize="@dimen/size_22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/avatarImageView"
+        tools:text="@string/contacts" />
+
+    <TextView
+        android:id="@+id/phoneTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/white"
+        android:textSize="@dimen/size_22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/nameTextView" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/editButton"
+        style="@style/AppTheme.ButtonAppBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/is_4dp"
+        android:contentDescription="@string/menu"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:text="@string/edit"
+        android:textSize="@dimen/size_12sp"
+        app:icon="@drawable/ic_edit_24"
+        app:iconGravity="top"
+        app:iconPadding="@dimen/is_8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/phoneTextView" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/frame_for_button"
+        android:orientation="horizontal"
+        android:padding="@dimen/is_4dp"
+        app:layout_constraintBottom_toTopOf="@id/exitButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/navigationViewOpenMenuButton"
+            style="@style/AppTheme.ButtonAppBar"
+            android:layout_width="@dimen/is_0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/is_4dp"
+            android:layout_weight="1"
+            android:contentDescription="@string/call"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:text="@string/call"
+            android:textSize="@dimen/size_12sp"
+            app:icon="@drawable/ic_call_24"
+            app:iconGravity="top"
+            app:iconPadding="@dimen/is_8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/callButton"
+            style="@style/AppTheme.ButtonAppBar"
+            android:layout_width="@dimen/is_0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/is_4dp"
+            android:layout_weight="1"
+            android:contentDescription="@string/sms"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:text="@string/sms"
+            android:textSize="@dimen/size_12sp"
+            app:icon="@drawable/ic_sms_24"
+            app:iconGravity="top"
+            app:iconPadding="@dimen/is_8dp" />
+
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/exitButton"
+        style="@style/AppTheme.Button"
+        android:layout_width="@dimen/is_100dp"
+        android:layout_height="wrap_content"
+        android:text="@string/exit"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -4,7 +4,7 @@
     <style name="AppTheme.Light" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/purple_500</item>
         <item name="colorSecondary">@color/teal_200</item>
-        <item name="android:windowBackground">@color/white</item>
+        <item name="android:windowBackground">@color/gray</item>
         <item name="android:textColorPrimary">@color/black</item>
     </style>
 
@@ -41,7 +41,7 @@
     <style name="AppTheme.ButtonAppBar" parent="Widget.MaterialComponents.Button">
         <item name="backgroundTint">@color/basic</item>
         <item name="android:background">@drawable/frame_for_button</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textColor">@color/gold_one</item>
         <item name="iconTint">@color/gold_one</item>
         <item name="iconGravity">textStart</item>
         <item name="cornerRadius">@dimen/is_16dp</item>

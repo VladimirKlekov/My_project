@@ -3,6 +3,7 @@
 
     <item
         android:id="@+id/contentProviderItemMenu"
+        android:icon="@drawable/content_provider_24"
         android:title="@string/contents_provider"/>
 
     <item

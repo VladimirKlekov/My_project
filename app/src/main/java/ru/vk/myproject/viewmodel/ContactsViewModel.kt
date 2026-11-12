@@ -6,7 +6,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
-import ru.vk.myproject.dto.Contact
+import ru.vk.myproject.dto.ContactItem
 import ru.vk.myproject.repository.ContactsRepositoryImpl
 import javax.inject.Inject
 
@@ -17,7 +17,7 @@ class ContactsViewModel @Inject constructor(
 
     private val repository = ContactsRepositoryImpl(context)
 
-    val listContacts: LiveData<List<Contact>>
+    val listContacts: LiveData<List<ContactItem>>
         get() = repository.getListContacts
 
     init {
@@ -25,7 +25,6 @@ class ContactsViewModel @Inject constructor(
             try {
                 repository.queryContentResolverContact()
             }catch (e:Exception){
-                println("Ошибка Viiiiiiiiiiiiiiiiiiiiiiiew $e. message ")
                 e.printStackTrace()
             }
 

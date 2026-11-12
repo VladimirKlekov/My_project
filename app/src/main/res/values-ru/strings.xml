@@ -21,4 +21,8 @@
     <string name="avatar">Аватар контакта</string>
     <string name="permission_granted">Разрешение предоставлено</string>
     <string name="permission_denied">Разрешение отклонено</string>
+    <string name="contact_information">Данные контакта</string>
+    <string name="call">Вызов</string>
+    <string name="sms">SMS</string>
+    <string name="edit">Редактировать</string>
 </resources>
