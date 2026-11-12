@@ -10,6 +10,7 @@
     <dimen name="is_24dp">24dp</dimen>
     <dimen name="is_30dp">30dp</dimen>
     <dimen name="is_48dp">48dp</dimen>
+    <dimen name="is_70dp">70dp</dimen>
     <dimen name="is_100dp">100dp</dimen>
 
     <dimen name="size_11sp">11sp</dimen>

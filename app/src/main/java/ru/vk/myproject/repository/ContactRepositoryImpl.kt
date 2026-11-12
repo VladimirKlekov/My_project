@@ -1,10 +1,7 @@
 package ru.vk.myproject.repository
 
-import android.content.ContentResolver
-import android.content.ContentUris
+
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.provider.ContactsContract
 import ru.vk.myproject.dto.ContactDetails
 import ru.vk.myproject.interfeses.ContactRepository
@@ -17,83 +14,71 @@ class ContactRepositoryImpl(private val context: Context) : ContactRepository {
     override suspend fun queryContentResolverContact(contactId: String): ContactDetails {
 
         val contentResolver = context.contentResolver
-        var displayName = ""
-        val phones = mutableSetOf<String>()
-        val emails = mutableSetOf<String>()
+        var name: String? = null
+        var photoUri: String? = null
+        val phoneNumbers = mutableListOf<String>()
+        val emails = mutableListOf<String>()
 
-        val projection = arrayOf(
-            ContactsContract.Data.MIMETYPE,
-            ContactsContract.Data.DISPLAY_NAME,
-            ContactsContract.CommonDataKinds.Phone.NUMBER,
-            ContactsContract.CommonDataKinds.Email.ADDRESS
+
+        val contactProjection = arrayOf(
+            ContactsContract.Contacts.DISPLAY_NAME,
+            ContactsContract.Contacts.PHOTO_URI
         )
-
-        val selection =
-            "${ContactsContract.Data.CONTACT_ID} = ? AND ${ContactsContract.Data.MIMETYPE} IN (?, ?)"
-
-        val selectionArgs = arrayOf(
-            contactId,
-            ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE,
-            ContactsContract.CommonDataKinds.Email.CONTENT_ITEM_TYPE
-        )
-
         contentResolver.query(
-            ContactsContract.Data.CONTENT_URI,
-            projection,
-            selection,
-            selectionArgs,
+            ContactsContract.Contacts.CONTENT_URI,
+            contactProjection,
+            "${ContactsContract.Contacts._ID} = ?",
+            arrayOf(contactId),
             null
         )?.use { cursor ->
-            val mimeIndex = cursor.getColumnIndex(ContactsContract.Data.MIMETYPE)
-            val nameIndex = cursor.getColumnIndex(ContactsContract.Data.DISPLAY_NAME)
-            val phoneIndex = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
-            val emailIndex = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Email.ADDRESS)
+            if (cursor.moveToFirst()) {
+                val nameIdx = cursor.getColumnIndex(ContactsContract.Contacts.DISPLAY_NAME)
+                val photoIdx = cursor.getColumnIndex(ContactsContract.Contacts.PHOTO_URI)
 
-            while (cursor.moveToNext()) {
-                if (displayName.isEmpty() && nameIndex != -1) {
-                    displayName = cursor.getString(nameIndex) ?: ""
-                }
+                if (nameIdx != -1) name = cursor.getString(nameIdx)
+                if (photoIdx != -1) photoUri = cursor.getString(photoIdx)
+            }
+        }
 
-                when (cursor.getString(mimeIndex)) {
-                    ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE -> {
-                        if (phoneIndex != -1) {
-                            cursor.getString(phoneIndex)?.let { phones.add(it) }
-                        }
-                    }
-
-                    ContactsContract.CommonDataKinds.Email.CONTENT_ITEM_TYPE -> {
-                        if (emailIndex != -1) {
-                            cursor.getString(emailIndex)?.let { emails.add(it) }
-                        }
-                    }
+        val phoneProjection = arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER)
+        contentResolver.query(
+            ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+            phoneProjection,
+            "${ContactsContract.CommonDataKinds.Phone.CONTACT_ID} = ?",
+            arrayOf(contactId),
+            null
+        )?.use { cursor ->
+            val numberIdx = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
+            if (numberIdx != -1) {
+                while (cursor.moveToNext()) {
+                    cursor.getString(numberIdx)?.let { phoneNumbers.add(it) }
                 }
             }
         }
 
-
-        val photo = getContactPhoto(contentResolver, contactId.toLong())
+        val emailProjection = arrayOf(ContactsContract.CommonDataKinds.Email.ADDRESS)
+        contentResolver.query(
+            ContactsContract.CommonDataKinds.Email.CONTENT_URI,
+            emailProjection,
+            "${ContactsContract.CommonDataKinds.Email.CONTACT_ID} = ?",
+            arrayOf(contactId),
+            null
+        )?.use { cursor ->
+            val emailIdx = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Email.ADDRESS)
+            if (emailIdx != -1) {
+                while (cursor.moveToNext()) {
+                    cursor.getString(emailIdx)?.let { emails.add(it) }
+                }
+            }
+        }
 
         return ContactDetails(
             id = contactId,
-            name = displayName,
-            phones = phones.toList(),
-            emails = emails.toList(),
-            photo = photo
+            name = name,
+            photoUri = photoUri,
+            phoneNumbers = phoneNumbers,
+            emails = emails
         )
     }
 
-    private fun getContactPhoto(contentResolver: ContentResolver, contactId: Long): Bitmap? {
-        val contactUri =
-            ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId)
-
-        val inputStream = ContactsContract.Contacts.openContactPhotoInputStream(
-            contentResolver,
-            contactUri,
-            true
-        )
-
-        return inputStream?.use { stream ->
-            BitmapFactory.decodeStream(stream)
-        }
-    }
 }

@@ -11,7 +11,6 @@ import javax.inject.Singleton
 class ContactsRepositoryImpl(private val context: Context) : ContactsRepository {
 
     val getListContacts = MutableLiveData<List<ContactItem>>(emptyList())
-    private val listContacts = ArrayList<ContactItem>()
 
     override suspend fun queryContentResolverContact() {
         try {

@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import coil.load
 import coil.transform.CircleCropTransformation
@@ -36,17 +37,37 @@ class ContactFragment : Fragment() {
         _binding = FragmentContactBinding.inflate(inflater, container, false)
 
         viewLifecycleOwner.lifecycleScope.launch {
-           val contact = viewModel.getDataContactById(args.contactId)
-            if(contact.photo !=null){
-                binding.avatarImageView.setImageBitmap(contact.photo)
-                binding.nameTextView.text = contact.name
-                contact.phones.forEach { binding.phoneTextView.text = it.toString() }
+            val contact = viewModel.getDataContactById(args.contactId)
+            if (contact.photoUri != null) {
+                binding.avatarImageView.load(contact.photoUri.toUri()) {
+                    crossfade(true)
+                    placeholder(R.drawable.ic_contact_24)
+                    error(R.drawable.ic_contact_24)
+                    transformations(CircleCropTransformation())
+                }
+            } else {
+                binding.avatarImageView.setImageResource(R.drawable.ic_contact_24)
+            }
+            binding.nameTextView.text = contact.name
+            binding.phoneTextView.text = contact.phoneNumbers.filterNotNull().firstOrNull()
+            if (contact.emails.isEmpty()) {
+                binding.emailTextView.setText(R.string.email_missing)
+            } else {
+                binding.emailTextView.text = contact.emails.first()
             }
         }
 
 
 
         return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.exitButton.setOnClickListener {
+            findNavController().navigate(R.id.action_contactFragment_to_contactsFragment)
+        }
     }
 
     override fun onDestroy() {

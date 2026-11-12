@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/gray"
     tools:context=".ui.contentsprovider.ContactFragment">
 
     <TextView
@@ -15,12 +14,12 @@
         android:background="@drawable/main_fon"
         android:gravity="center"
         android:padding="@dimen/is_8dp"
-        android:shadowColor="@color/gold_one"
+        android:shadowColor="@color/black"
         android:shadowDx="5"
         android:shadowDy="5"
         android:shadowRadius="2"
         android:text="@string/contact_information"
-        android:textColor="@color/bright_green"
+        android:textColor="@color/white"
         android:textSize="26sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -54,7 +53,6 @@
         android:gravity="start"
         android:padding="@dimen/is_8dp"
         android:text=""
-        android:textColor="@color/white"
         android:textSize="@dimen/size_22sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -72,66 +70,94 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/nameTextView" />
+        app:layout_constraintTop_toBottomOf="@id/nameTextView"
+        tools:text="89219212121"/>
+
+    <TextView
+        android:id="@+id/emailTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/white"
+        android:textSize="@dimen/size_22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/phoneTextView"
+        tools:text="email@email.com"/>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/editButton"
-        style="@style/AppTheme.ButtonAppBar"
-        android:layout_width="wrap_content"
+        style="@style/AppTheme.Button"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/is_4dp"
-        android:contentDescription="@string/menu"
-        android:foreground="?android:attr/selectableItemBackground"
+        android:layout_marginTop="@dimen/is_48dp"
+        android:layout_marginStart="@dimen/is_70dp"
+        android:layout_marginEnd="@dimen/is_70dp"
+        android:contentDescription="@string/edit"
         android:text="@string/edit"
         android:textSize="@dimen/size_12sp"
         app:icon="@drawable/ic_edit_24"
-        app:iconGravity="top"
+        app:iconGravity="textStart"
         app:iconPadding="@dimen/is_8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/phoneTextView" />
+        app:layout_constraintTop_toBottomOf="@+id/emailTextView" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/deleteButton"
+        style="@style/AppTheme.DeleteButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/is_70dp"
+        android:layout_marginEnd="@dimen/is_70dp"
+        android:contentDescription="@string/delete"
+        android:text="@string/delete"
+        android:textSize="@dimen/size_12sp"
+        app:icon="@drawable/ic_delete_24"
+        app:iconGravity="textStart"
+        app:iconPadding="@dimen/is_8dp"
+        app:layout_constraintEnd_toEndOf="@+id/editButton"
+        app:layout_constraintStart_toStartOf="@+id/editButton"
+        app:layout_constraintTop_toBottomOf="@+id/editButton" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/frame_for_button"
+        android:background="@drawable/frame_for_background_button"
         android:orientation="horizontal"
-        android:padding="@dimen/is_4dp"
+        android:layout_margin="@dimen/is_4dp"
         app:layout_constraintBottom_toTopOf="@id/exitButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/navigationViewOpenMenuButton"
-            style="@style/AppTheme.ButtonAppBar"
+            style="@style/AppTheme.Button"
             android:layout_width="@dimen/is_0dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/is_4dp"
             android:layout_weight="1"
             android:contentDescription="@string/call"
-            android:foreground="?android:attr/selectableItemBackground"
             android:text="@string/call"
             android:textSize="@dimen/size_12sp"
             app:icon="@drawable/ic_call_24"
-            app:iconGravity="top"
+            app:iconGravity="textStart"
             app:iconPadding="@dimen/is_8dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/callButton"
-            style="@style/AppTheme.ButtonAppBar"
+            style="@style/AppTheme.Button"
             android:layout_width="@dimen/is_0dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/is_4dp"
             android:layout_weight="1"
             android:contentDescription="@string/sms"
-            android:foreground="?android:attr/selectableItemBackground"
             android:text="@string/sms"
             android:textSize="@dimen/size_12sp"
             app:icon="@drawable/ic_sms_24"
-            app:iconGravity="top"
+            app:iconGravity="textStart"
             app:iconPadding="@dimen/is_8dp" />
-
-
     </LinearLayout>
 
     <Button

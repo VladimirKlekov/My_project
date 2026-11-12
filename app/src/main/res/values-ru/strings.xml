@@ -25,4 +25,6 @@
     <string name="call">Вызов</string>
     <string name="sms">SMS</string>
     <string name="edit">Редактировать</string>
+    <string name="email_missing">Email отсутствует</string>
+    <string name="delete">Удалить</string>
 </resources>
