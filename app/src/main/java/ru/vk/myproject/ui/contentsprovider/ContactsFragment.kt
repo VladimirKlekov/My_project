@@ -51,7 +51,6 @@ class ContactsFragment : Fragment() {
         }
 
 
-
     }
 
     private fun navigateToContactFragment(contactId: String) {

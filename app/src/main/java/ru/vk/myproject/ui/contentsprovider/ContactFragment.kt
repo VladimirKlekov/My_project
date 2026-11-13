@@ -16,7 +16,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentContactBinding
+import ru.vk.myproject.dto.ContactDetails
 import ru.vk.myproject.viewmodel.ContactViewModel
+import kotlin.collections.filterNotNull
 import kotlin.getValue
 
 @AndroidEntryPoint
@@ -25,6 +27,7 @@ class ContactFragment : Fragment() {
     private val binding get() = _binding!!
     private val args: ContactFragmentArgs by navArgs()
     private val viewModel: ContactViewModel by viewModels()
+    private lateinit var contact: ContactDetails
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,9 +40,9 @@ class ContactFragment : Fragment() {
         _binding = FragmentContactBinding.inflate(inflater, container, false)
 
         viewLifecycleOwner.lifecycleScope.launch {
-            val contact = viewModel.getDataContactById(args.contactId)
+            contact = viewModel.getDataContactById(args.contactId)
             if (contact.photoUri != null) {
-                binding.avatarImageView.load(contact.photoUri.toUri()) {
+                binding.avatarImageView.load(contact.photoUri!!.toUri()) {
                     crossfade(true)
                     placeholder(R.drawable.ic_contact_24)
                     error(R.drawable.ic_contact_24)
@@ -68,7 +71,23 @@ class ContactFragment : Fragment() {
         binding.exitButton.setOnClickListener {
             findNavController().navigate(R.id.action_contactFragment_to_contactsFragment)
         }
+
+        binding.editButton.setOnClickListener {
+            viewLifecycleOwner.lifecycleScope.launch {
+                contact = viewModel.getDataContactById(args.contactId)
+                findNavController().navigate(
+                    ContactFragmentDirections.actionContactFragmentToEditContactFragment(
+                        contactName = contact.name,
+                        contactId = contact.id,
+                        contactPhone = contact.phoneNumbers.firstOrNull(),
+                        contactPhotoUri = contact.photoUri,
+                        contactEmail = contact.emails.firstOrNull()
+                    )
+                )
+            }
+        }
     }
+
 
     override fun onDestroy() {
         super.onDestroy()

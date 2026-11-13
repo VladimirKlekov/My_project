@@ -27,4 +27,10 @@
     <string name="edit">Редактировать</string>
     <string name="email_missing">Email отсутствует</string>
     <string name="delete">Удалить</string>
+    <string name="edit_contact">Редактирование контакта</string>
+    <string name="edit_photo">Изменить фото</string>
+    <string name="name">Имя</string>
+    <string name="phone">Телефон</string>
+    <string name="email">Email</string>
+    <string name="save">Сохранить</string>
 </resources>
