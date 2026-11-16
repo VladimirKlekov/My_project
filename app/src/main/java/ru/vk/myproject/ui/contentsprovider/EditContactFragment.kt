@@ -26,7 +26,6 @@ import kotlinx.coroutines.launch
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentEditContactBinding
 import ru.vk.myproject.viewmodel.EditContactViewModel
-import kotlin.String
 import kotlin.getValue
 
 @AndroidEntryPoint
@@ -71,7 +70,7 @@ class EditContactFragment : Fragment() {
 
         binding.exitButton.setOnClickListener {
             findNavController().navigate(
-                EditContactFragmentDirections.actionEditContactFragmentToContactFragment(args.lookupKey)
+                EditContactFragmentDirections.actionEditContactFragmentToContactFragment(args.contactId)
             )
         }
 
@@ -83,61 +82,65 @@ class EditContactFragment : Fragment() {
 
         }
         binding.saveButton.setOnClickListener {
-            val lookupKeyFr: String = args.lookupKey
-            val newGivenName = binding.givenNameEditText.text.toString()
-            val newFamilyName = binding.familyNameEditTextView.text.toString()
-            val newPhone = binding.phoneTextView.text.toString()
-            val drawable = binding.avatarImageView.drawable
-            if (drawable != null) {
-                val newPhoto = (drawable as? BitmapDrawable)?.bitmap ?: drawable.toBitmap()
+            viewLifecycleOwner.lifecycleScope.launch {
+                val contact = viewModel.getContact(args.contactId)
+                if (contact != null) {
+                    val contactIdFr = contact.id
+                    val newGivenName = binding.givenNameEditText.text.toString()
+                    val newFamilyName = binding.familyNameEditTextView.text.toString()
+                    val newPhone = binding.phoneTextView.text.toString()
+                    val drawable = binding.avatarImageView.drawable
+                    if (drawable != null) {
+                        val newPhoto = (drawable as? BitmapDrawable)?.bitmap ?: drawable.toBitmap()
 
-                viewModel.updateContact(
-                    lookupKey = lookupKeyFr,
-                    giveName = newGivenName,
-                    familyName = newFamilyName,
-                    phone = newPhone,
-                    photo = newPhoto
-                )
+                        viewModel.updateContact(
+                            contactId = contactIdFr,
+                            giveName = newGivenName,
+                            familyName = newFamilyName,
+                            phone = newPhone,
+                            photo = newPhoto
+                        )
 
-                findNavController().navigate(
-                    EditContactFragmentDirections.actionEditContactFragmentToContactFragment(
-                        args.lookupKey
-                    )
-                )
+                        findNavController().navigate(
+                            EditContactFragmentDirections.actionEditContactFragmentToContactFragment(
+                                args.contactId
+                            )
+                        )
+                    }
+                }
             }
         }
 
-
     }
+
 
     private fun insertDataForEdit() {
         viewLifecycleOwner.lifecycleScope.launch {
-            val contact = viewModel.getContact(args.lookupKey)
-            if (contact != null) {
-                if (contact.photoUri != null)
-                    binding.avatarImageView.load(contact.photoUri) {
-                        crossfade(true)
-                        placeholder(R.drawable.ic_contact_24)
-                        error(R.drawable.ic_contact_24)
-                        transformations(CircleCropTransformation())
-                    } else {
-                    binding.avatarImageView.setImageResource(R.drawable.ic_contact_24)
-                }
+            val contact = viewModel.getContact(args.contactId)
+            if (contact?.photoUri != null)
+                binding.avatarImageView.load(contact.photoUri) {
+                    crossfade(true)
+                    placeholder(R.drawable.ic_contact_24)
+                    error(R.drawable.ic_contact_24)
+                    transformations(CircleCropTransformation())
+                } else {
+                binding.avatarImageView.setImageResource(R.drawable.ic_contact_24)
+            }
 
-                contact.nameList().map { binding.givenNameEditText.setText(it.givenName) }
-                contact.nameList().map { binding.familyNameEditTextView.setText(it.familyName) }
-                contact.phoneList().forEach {
-                    if (it.number == null) {
-                        binding.phoneTextView.setText(it.normalizedNumber)
-                    } else {
-                        binding.phoneTextView.setText(it.number)
-                    }
-
+            contact?.nameList()?.map { binding.givenNameEditText.setText(it.givenName) }
+            contact?.nameList()?.map { binding.familyNameEditTextView.setText(it.familyName) }
+            contact?.phoneList()?.forEach {
+                if (it.number == null) {
+                    binding.phoneTextView.setText(it.normalizedNumber)
+                } else {
+                    binding.phoneTextView.setText(it.number)
                 }
 
             }
+
         }
     }
+
 
     override fun onDestroy() {
         super.onDestroy()

@@ -2,19 +2,23 @@ package ru.vk.myproject.repository
 
 
 import android.content.Context
+import androidx.lifecycle.MutableLiveData
 import contacts.core.Contacts
 import contacts.core.entities.Contact
+import contacts.core.equalTo
 import ru.vk.myproject.interfeses.ContactRepository
 import javax.inject.Singleton
 
 @Singleton
 class ContactRepositoryImpl(private val context: Context) : ContactRepository {
 
-    override suspend fun queryContentResolverContact(lookupKey: String): Contact? {
+    val messageContactDelete = MutableLiveData<Boolean>()
+
+    override suspend fun queryContentResolverContact(contactId: Long): Contact? {
 
         val contacts = Contacts(context)
-            .lookupQuery()
-            .whereLookupKeyMatches(lookupKey)
+            .query()
+            .where { Contact.Id equalTo contactId }
             .find()
             .firstOrNull()
 
@@ -22,10 +26,17 @@ class ContactRepositoryImpl(private val context: Context) : ContactRepository {
 
     }
 
-    override suspend fun deleteContact(lookupKey: String) {
-        TODO("Not yet implemented")
+    override suspend fun deleteContact(contactId: Long) {
+        val deleteResult = Contacts(context)
+            .delete()
+            .contactsWithId(contactId)
+            .commit()
+
+            if(deleteResult.isSuccessful)
+                messageContactDelete.value == true
+        }
     }
-}
+
 
 /**
  * //        val contentResolver = context.contentResolver

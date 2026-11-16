@@ -21,19 +21,19 @@ class EditContactViewModel @Inject constructor(
     val messageContactChanged: LiveData<Boolean>
         get() = repository.messageContactChanged
 
-    suspend fun getContact(lookupKey: String): Contact? {
-        return repository.getContact(lookupKey)
+    suspend fun getContact(contactId: Long): Contact? {
+        return repository.getContact(contactId)
     }
 
     fun updateContact(
-        lookupKey: String,
+        contactId: Long,
         giveName: String,
         familyName: String,
         phone: String,
         photo: Bitmap
     ) {
         viewModelScope.launch {
-            repository.updateContact(lookupKey, giveName, familyName, phone, photo)
+            repository.updateContact(contactId, giveName, familyName, phone, photo)
         }
     }
 }

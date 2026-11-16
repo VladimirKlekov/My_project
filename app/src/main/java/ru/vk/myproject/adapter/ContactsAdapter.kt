@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import coil.clear
 import coil.load
 import coil.transform.CircleCropTransformation
 import contacts.core.entities.Contact
@@ -12,7 +13,7 @@ import ru.vk.myproject.R
 import ru.vk.myproject.databinding.ItemRvForContactsBinding
 
 
-class ContactsAdapter(private val onItemClick: (String) -> Unit) :
+class ContactsAdapter(private val onItemClick: (Long) -> Unit) :
     ListAdapter<Contact, ContactsViewHolder>(ContactsDiffCallback()) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ContactsViewHolder {
         val binding =
@@ -34,14 +35,15 @@ class ContactsAdapter(private val onItemClick: (String) -> Unit) :
 
 class ContactsViewHolder(
     private val binding: ItemRvForContactsBinding,
-    private val onItemClick: (String) -> Unit
+    private val onItemClick: (Long) -> Unit
 ) : RecyclerView.ViewHolder(binding.root) {
     fun bind(contact: Contact) {
         binding.apply {
             nameTextView.text = contact.displayNamePrimary
-
-            if (contact.photoUri != null) {
-                binding.avatarImageView.load(contact.photoUri) {
+            binding.avatarImageView.clear()
+            val photoUri = contact.photoThumbnailUri
+            if (photoUri != null) {
+                binding.avatarImageView.load(photoUri) {
                     crossfade(true)
                     placeholder(R.drawable.ic_contact_24)
                     error(R.drawable.ic_contact_24)
@@ -53,9 +55,8 @@ class ContactsViewHolder(
         }
 
         binding.root.setOnClickListener {
-            if(contact.lookupKey != null){
-            onItemClick(contact.lookupKey!!)
-        }}
+            onItemClick(contact.id)
+        }
     }
 }
 

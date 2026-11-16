@@ -4,9 +4,9 @@ import android.graphics.Bitmap
 import contacts.core.entities.Contact
 
 interface EditContactRepository {
-    suspend fun getContact(lookupKey: String): Contact?
+    suspend fun getContact(contactId: Long): Contact?
     suspend fun updateContact(
-        lookupKey: String,
+        contactId:Long,
         givenName: String,
         familyName: String,
         phone: String,

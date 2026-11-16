@@ -21,11 +21,6 @@ class ContactsFragment : Fragment() {
     private val viewModel: ContactsViewModel by viewModels()
     private lateinit var adapter: ContactsAdapter
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -53,10 +48,10 @@ class ContactsFragment : Fragment() {
 
     }
 
-    private fun navigateToContactFragment(lookupKey: String) {
+    private fun navigateToContactFragment(contactId:Long) {
         findNavController().navigate(
             ContactsFragmentDirections.actionContactsFragmentToContactFragment(
-                lookupKey
+                contactId
             )
         )
     }

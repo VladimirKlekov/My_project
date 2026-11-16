@@ -58,12 +58,12 @@
         <action
             android:id="@+id/action_contactFragment_to_contactsFragment"
             app:destination="@id/contactsFragment" />
-        <argument
-            android:name="lookupKey"
-            app:argType="string" />
         <action
             android:id="@+id/action_contactFragment_to_editContactFragment"
             app:destination="@id/editContactFragment" />
+        <argument
+            android:name="contactId"
+            app:argType="long" />
     </fragment>
     <fragment
         android:id="@+id/editContactFragment"
@@ -74,7 +74,7 @@
             android:id="@+id/action_editContactFragment_to_contactFragment"
             app:destination="@id/contactFragment" />
         <argument
-            android:name="lookupKey"
-            app:argType="string" />
+            android:name="contactId"
+            app:argType="long" />
     </fragment>
 </navigation>

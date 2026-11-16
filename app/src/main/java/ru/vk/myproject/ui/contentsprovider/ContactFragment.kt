@@ -5,7 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.net.toUri
+import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -13,14 +13,11 @@ import androidx.navigation.fragment.navArgs
 import coil.load
 import coil.transform.CircleCropTransformation
 import contacts.core.util.phoneList
-import contacts.core.util.phones
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentContactBinding
-import ru.vk.myproject.dto.ContactDetails
 import ru.vk.myproject.viewmodel.ContactViewModel
-import kotlin.collections.filterNotNull
 import kotlin.getValue
 
 @AndroidEntryPoint
@@ -40,8 +37,12 @@ class ContactFragment : Fragment() {
     ): View {
         _binding = FragmentContactBinding.inflate(inflater, container, false)
 
+        viewModel.messageContactDelete.observe(viewLifecycleOwner) {
+            Toast.makeText(requireContext(), R.string.contact_deleted, Toast.LENGTH_SHORT).show()
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
-            val contact = viewModel.getDataContactById(args.lookupKey)
+            val contact = viewModel.getDataContactById(args.contactId)
 
             if (contact != null) {
                 if (contact.photoUri != null) {
@@ -81,13 +82,17 @@ class ContactFragment : Fragment() {
         }
 
         binding.editButton.setOnClickListener {
-            navigateToEditContactFragment(args.lookupKey)
+            navigateToEditContactFragment(args.contactId)
+        }
+
+        binding.deleteButton.setOnClickListener {
+            viewModel.deleteContact(args.contactId)
         }
     }
 
-    private fun navigateToEditContactFragment(lookupKey: String) {
+    private fun navigateToEditContactFragment(contactId:Long) {
         findNavController().navigate(
-            ContactFragmentDirections.actionContactFragmentToEditContactFragment(lookupKey)
+            ContactFragmentDirections.actionContactFragmentToEditContactFragment(contactId)
         )
     }
 

@@ -2,8 +2,11 @@ package ru.vk.myproject.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.viewModelScope
 import contacts.core.entities.Contact
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
 import ru.vk.myproject.repository.ContactRepositoryImpl
 import javax.inject.Inject
 
@@ -14,8 +17,17 @@ class ContactViewModel @Inject constructor(
 
     private val repository = ContactRepositoryImpl(context)
 
+    val messageContactDelete: LiveData<Boolean>
+        get() = repository.messageContactDelete
 
-    suspend fun getDataContactById(lookupKey :String): Contact? {
-        return repository.queryContentResolverContact(lookupKey)
+    suspend fun getDataContactById(contactId: Long): Contact? {
+        return repository.queryContentResolverContact(contactId)
+    }
+
+    fun deleteContact(contactId: Long) {
+        viewModelScope.launch {
+            repository.deleteContact(contactId)
+        }
+
     }
 }

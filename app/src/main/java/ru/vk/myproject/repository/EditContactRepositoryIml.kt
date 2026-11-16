@@ -6,9 +6,9 @@ import androidx.lifecycle.MutableLiveData
 import contacts.core.Contacts
 import contacts.core.entities.Contact
 import contacts.core.entities.PhoneEntity
+import contacts.core.equalTo
 import contacts.core.util.PhotoData
 import contacts.core.util.addPhone
-import contacts.core.util.phones
 import contacts.core.util.setName
 import contacts.core.util.setPhoto
 import ru.vk.myproject.interfeses.EditContactRepository
@@ -19,10 +19,10 @@ class EditContactRepositoryIml(private val context: Context) : EditContactReposi
 
     val messageContactChanged = MutableLiveData<Boolean>()
 
-    override suspend fun getContact(lookupKey: String): Contact? {
+    override suspend fun getContact(contactId: Long): Contact? {
         val contacts = Contacts(context)
-            .lookupQuery()
-            .whereLookupKeyMatches(lookupKey)
+            .query()
+            .where { Contact.Id equalTo contactId }
             .find()
             .firstOrNull()
 
@@ -30,7 +30,7 @@ class EditContactRepositoryIml(private val context: Context) : EditContactReposi
     }
 
     override suspend fun updateContact(
-        lookupKey: String,
+        contactId: Long,
         givenName: String,
         familyName: String,
         phone: String,
@@ -38,23 +38,26 @@ class EditContactRepositoryIml(private val context: Context) : EditContactReposi
     ) {
         val contactsApi = Contacts(context)
         val contact = contactsApi
-            .lookupQuery()
-            .whereLookupKeyMatches(lookupKey)
+            .query()
+            .where { Contact.Id equalTo contactId }
             .find()
             .firstOrNull() ?: return
 
         val mutableContact = contact.mutableCopy {
-            setName {
+            val primaryRawContact = rawContacts.firstOrNull() ?: return@mutableCopy
+            primaryRawContact.setName {
                 this.givenName = givenName
                 this.familyName = familyName
             }
-            setPhoto(PhotoData.from(photo))
+            if (photo != null) {
+                primaryRawContact.setPhoto(PhotoData.from(photo))
+            }
 
-            val existingPhone = phones().firstOrNull()
+            val existingPhone = primaryRawContact.phones.firstOrNull()
             if (existingPhone != null) {
                 existingPhone.number = phone
             } else {
-                addPhone {
+                primaryRawContact.addPhone {
                     number = phone
                     type = PhoneEntity.Type.MOBILE
                 }
@@ -70,6 +73,4 @@ class EditContactRepositoryIml(private val context: Context) : EditContactReposi
             messageContactChanged.value = true
         }
     }
-
-
 }
