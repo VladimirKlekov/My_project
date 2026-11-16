@@ -1,12 +1,11 @@
-package ru.vk.myproject.repository
-
+package ru.vk.myproject.repository.contentsprovider.contacts
 
 import android.content.Context
 import androidx.lifecycle.MutableLiveData
 import contacts.core.Contacts
 import contacts.core.entities.Contact
 import contacts.core.equalTo
-import ru.vk.myproject.interfeses.ContactRepository
+import ru.vk.myproject.interfeses.contentsprovider.contacts.ContactRepository
 import javax.inject.Singleton
 
 @Singleton

@@ -4,15 +4,12 @@ package ru.vk.myproject.ui
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.drawerlayout.widget.DrawerLayout
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.ui.setupWithNavController
 import dagger.hilt.android.AndroidEntryPoint
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.ActivityAppBinding
@@ -22,17 +19,18 @@ import ru.vk.myproject.storage.ThemeSharePreferences
 class AppActivity : AppCompatActivity() {
     private var _binding: ActivityAppBinding? = null
     private val binding
-        get() = _binding
-            ?: throw IllegalStateException("Binding for ActivityMainBinding must not be null")
+        get() = _binding!!
+
     private lateinit var themePreferences: ThemeSharePreferences
 
     private val requestPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
             val readGranted = permissions[Manifest.permission.READ_CONTACTS] ?: false
             val writeGranted = permissions[Manifest.permission.WRITE_CONTACTS] ?: false
+            val getAccountsGranted = permissions[Manifest.permission.GET_ACCOUNTS] ?: false
 
             when {
-                readGranted && writeGranted -> {
+                readGranted && writeGranted && getAccountsGranted-> {
                     Toast.makeText(this, getString(R.string.permission_granted), Toast.LENGTH_SHORT).show()
                 }
                 else -> {
@@ -63,6 +61,9 @@ class AppActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
+                R.id.contactFragment,
+                R.id.addContactFragment,
+                R.id.editContactFragment,
                 R.id.settingsFragment,
                 R.id.contentProviderMenuFragment,
                 R.id.contactsFragment
@@ -85,6 +86,10 @@ class AppActivity : AppCompatActivity() {
             this,
             Manifest.permission.WRITE_CONTACTS
         )
+        val getAccounts = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.GET_ACCOUNTS
+        )
 
         val permissionsToRequest = mutableListOf<String>()
 
@@ -94,9 +99,12 @@ class AppActivity : AppCompatActivity() {
         if (writePermission != PackageManager.PERMISSION_GRANTED) {
             permissionsToRequest.add(Manifest.permission.WRITE_CONTACTS)
         }
+        if (getAccounts != PackageManager.PERMISSION_GRANTED) {
+            permissionsToRequest.add(Manifest.permission.GET_ACCOUNTS)
+        }
 
         if (permissionsToRequest.isNotEmpty()) {
-            // Запрашиваем недостающие разрешения
+
             requestPermissionLauncher.launch(permissionsToRequest.toTypedArray())
         } else {
             // Разрешения уже были выданы ранее

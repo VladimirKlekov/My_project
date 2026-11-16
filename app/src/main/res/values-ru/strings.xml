@@ -36,4 +36,8 @@
     <string name="family">Фамилия</string>
     <string name="contact_changed">Контакт изменен</string>
     <string name="contact_deleted">Контакт удален</string>
+    <string name="add_contact">Добавить контакт</string>
+    <string name="contact_added">Контакт добавлен</string>
+    <string name="error_adding_contact">Ошибка добавления контакта</string>
+    <string name="fill_all_fields">Заполните все поля</string>
 </resources>

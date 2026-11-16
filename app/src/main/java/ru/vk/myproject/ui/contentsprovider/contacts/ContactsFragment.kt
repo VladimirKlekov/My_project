@@ -1,4 +1,4 @@
-package ru.vk.myproject.ui.contentsprovider
+package ru.vk.myproject.ui.contentsprovider.contacts
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -46,6 +46,10 @@ class ContactsFragment : Fragment() {
 
         binding.exitButton.setOnClickListener {
             findNavController().navigate(R.id.action_contactsFragment_to_contentProviderMenuFragment)
+        }
+
+        binding.createContactButton.setOnClickListener {
+            findNavController().navigate(R.id.action_contactsFragment_to_addContactFragment)
         }
 
 

@@ -8,23 +8,19 @@ import android.view.ViewGroup
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.navigation.NavigationView
 import dagger.hilt.android.AndroidEntryPoint
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentMainBinding
-import ru.vk.myproject.viewmodel.MainViewModel
 
 @AndroidEntryPoint
 class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener {
     private var _binding: FragmentMainBinding? = null
     private val binding
-        get() = _binding
-            ?: throw IllegalStateException("Binding for FragmentMainBinding must not be null")
+        get() = _binding!!
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var navigationView: NavigationView
-    private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

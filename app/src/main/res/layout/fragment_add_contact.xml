@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.contentsprovider.contacts.AddContactFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/titleTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/is_4dp"
+            android:background="@drawable/main_fon"
+            android:gravity="center"
+            android:padding="@dimen/is_8dp"
+            android:shadowColor="@color/black"
+            android:shadowDx="5"
+            android:shadowDy="5"
+            android:shadowRadius="2"
+            android:text="@string/add_contact"
+            android:textColor="@color/white"
+            android:textSize="26sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Space
+            android:id="@+id/spaceTitle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/is_16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/titleTextView" />
+
+        <ImageView
+            android:id="@+id/avatarImageView"
+            android:layout_width="@dimen/is_100dp"
+            android:layout_height="@dimen/is_100dp"
+            android:background="@color/transparent"
+            android:contentDescription="@string/avatar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/spaceTitle"
+            app:srcCompat="@drawable/ic_contact_24"
+            tools:ignore="ImageContrastCheck" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/editPhotoButton"
+            style="@style/AppTheme.Button"
+            android:layout_width="@dimen/is_140dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_70dp"
+            android:layout_marginTop="@dimen/is_8dp"
+            android:layout_marginEnd="@dimen/is_70dp"
+            android:contentDescription="@string/edit"
+            android:text="@string/edit_photo"
+            android:textSize="@dimen/size_12sp"
+            app:iconGravity="textStart"
+            app:iconPadding="@dimen/is_8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/avatarImageView"
+            tools:ignore="VisualLintButtonSize,TextSizeCheck" />
+
+        <TextView
+            android:id="@+id/titleGivenNameTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/is_4dp"
+            android:padding="@dimen/is_4dp"
+            android:shadowColor="@color/black"
+            android:shadowDx="5"
+            android:shadowDy="5"
+            android:shadowRadius="2"
+            android:text="@string/name"
+            android:textColor="@color/white"
+            android:textSize="@dimen/size_16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/editPhotoButton" />
+
+        <EditText
+            android:id="@+id/givenNameEditText"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/is_48dp"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:layout_marginEnd="@dimen/is_8dp"
+            android:autofillHints=""
+            android:background="@drawable/frame_for_search_view"
+            android:inputType="text"
+            android:padding="@dimen/is_4dp"
+            android:text=""
+            android:textColor="#A1887F"
+            android:textSize="@dimen/size_16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/titleGivenNameTextView"
+            tools:ignore="LabelFor,VisualLintTextFieldSize,TextContrastCheck"
+            tools:text="Имя контакта" />
+
+        <TextView
+            android:id="@+id/titleFamilyNameTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/is_4dp"
+            android:padding="@dimen/is_4dp"
+            android:shadowColor="@color/black"
+            android:shadowDx="5"
+            android:shadowDy="5"
+            android:shadowRadius="2"
+            android:text="@string/family"
+            android:textColor="@color/white"
+            android:textSize="@dimen/size_16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/givenNameEditText" />
+
+        <EditText
+            android:id="@+id/familyNameEditTextView"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/is_48dp"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:layout_marginEnd="@dimen/is_8dp"
+            android:autofillHints=""
+            android:background="@drawable/frame_for_search_view"
+            android:inputType="text"
+            android:padding="@dimen/is_4dp"
+            android:text=""
+            android:textSize="@dimen/size_16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/titleFamilyNameTextView"
+            tools:ignore="LabelFor,VisualLintTextFieldSize,TextContrastCheck"
+            tools:text="фамилия контакта" />
+
+        <TextView
+            android:id="@+id/titlePhoneTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/is_4dp"
+            android:padding="@dimen/is_4dp"
+            android:shadowColor="@color/black"
+            android:shadowDx="5"
+            android:shadowDy="5"
+            android:shadowRadius="2"
+            android:text="@string/phone"
+            android:textColor="@color/white"
+            android:textSize="@dimen/size_16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/familyNameEditTextView" />
+
+        <EditText
+            android:id="@+id/phoneTextView"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/is_48dp"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:layout_marginEnd="@dimen/is_8dp"
+            android:autofillHints=""
+            android:background="@drawable/frame_for_search_view"
+            android:inputType="number"
+            android:padding="@dimen/is_4dp"
+            android:text=""
+            android:textSize="@dimen/size_16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/titlePhoneTextView"
+            tools:ignore="LabelFor,TextFields,VisualLintTextFieldSize,TextContrastCheck"
+            tools:text="8921212121" />
+
+        <Button
+            android:id="@+id/saveButton"
+            style="@style/AppTheme.Button"
+            android:layout_width="@dimen/is_140dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/is_16dp"
+            android:text="@string/save"
+            app:layout_constraintEnd_toStartOf="@id/exitButton"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/phoneTextView" />
+
+        <Button
+            android:id="@+id/exitButton"
+            style="@style/AppTheme.Button"
+            android:layout_width="@dimen/is_140dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/is_16dp"
+            android:text="@string/exit"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/saveButton"
+            app:layout_constraintTop_toBottomOf="@+id/phoneTextView" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

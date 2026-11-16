@@ -18,8 +18,7 @@ import ru.vk.myproject.viewmodel.SettingsViewModel
 class SettingsFragment : Fragment() {
     private var _binding: FragmentSettingsBinding? = null
     private val binding
-        get() = _binding
-            ?: throw IllegalStateException("Binding for FragmentMainBinding must not be null")
+        get() = _binding!!
     private val viewModel: SettingsViewModel by viewModels()
     private lateinit var navigationView: NavigationView
 
@@ -50,12 +49,6 @@ class SettingsFragment : Fragment() {
             viewModel.themeColorSelection(R.style.AppTheme_Dark)
             activity?.recreate()
         }
-    }
-
-    private fun hideNavigationView(){
-        navigationView = requireActivity().findViewById(R.id.navigationView)
-        navigationView.visibility = View.GONE
-
     }
     private fun themeColorSelection() {
         viewModel.checkTheme.observe(viewLifecycleOwner) {

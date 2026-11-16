@@ -1,4 +1,4 @@
-package ru.vk.myproject.repository
+package ru.vk.myproject.repository.contentsprovider.contacts
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -11,7 +11,7 @@ import contacts.core.util.PhotoData
 import contacts.core.util.addPhone
 import contacts.core.util.setName
 import contacts.core.util.setPhoto
-import ru.vk.myproject.interfeses.EditContactRepository
+import ru.vk.myproject.interfeses.contentsprovider.contacts.EditContactRepository
 import javax.inject.Singleton
 
 @Singleton

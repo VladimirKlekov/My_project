@@ -35,4 +35,8 @@
     <string name="family">Family</string>
     <string name="contact_changed">Contact changed</string>
     <string name="contact_deleted">Contact deleted</string>
+    <string name="add_contact">Add contact</string>
+    <string name="contact_added">Contact added</string>
+    <string name="error_adding_contact">Error adding a contact</string>
+    <string name="fill_all_fields">Fill in all the fields</string>
 </resources>

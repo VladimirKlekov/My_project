@@ -1,11 +1,11 @@
-package ru.vk.myproject.ui.contentsprovider
+package ru.vk.myproject.ui.contentsprovider.contacts
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -18,7 +18,6 @@ import kotlinx.coroutines.launch
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentContactBinding
 import ru.vk.myproject.viewmodel.ContactViewModel
-import kotlin.getValue
 
 @AndroidEntryPoint
 class ContactFragment : Fragment() {
@@ -26,10 +25,6 @@ class ContactFragment : Fragment() {
     private val binding get() = _binding!!
     private val args: ContactFragmentArgs by navArgs()
     private val viewModel: ContactViewModel by viewModels()
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -87,6 +82,7 @@ class ContactFragment : Fragment() {
 
         binding.deleteButton.setOnClickListener {
             viewModel.deleteContact(args.contactId)
+            findNavController().navigate(R.id.action_contactFragment_to_contactsFragment)
         }
     }
 

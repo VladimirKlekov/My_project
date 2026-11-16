@@ -7,7 +7,7 @@ import androidx.lifecycle.viewModelScope
 import contacts.core.entities.Contact
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
-import ru.vk.myproject.repository.ContactRepositoryImpl
+import ru.vk.myproject.repository.contentsprovider.contacts.ContactRepositoryImpl
 import javax.inject.Inject
 
 @HiltViewModel

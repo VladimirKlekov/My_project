@@ -1,4 +1,4 @@
-package ru.vk.myproject.interfeses
+package ru.vk.myproject.interfeses.contentsprovider.contacts
 
 import android.graphics.Bitmap
 import contacts.core.entities.Contact
