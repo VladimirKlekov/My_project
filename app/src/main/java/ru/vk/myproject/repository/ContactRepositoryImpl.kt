@@ -32,10 +32,10 @@ class ContactRepositoryImpl(private val context: Context) : ContactRepository {
             .contactsWithId(contactId)
             .commit()
 
-            if(deleteResult.isSuccessful)
-                messageContactDelete.value == true
-        }
+        if (deleteResult.isSuccessful)
+            messageContactDelete.value == true
     }
+}
 
 
 /**
