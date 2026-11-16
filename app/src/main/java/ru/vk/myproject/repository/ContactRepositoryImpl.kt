@@ -21,6 +21,10 @@ class ContactRepositoryImpl(private val context: Context) : ContactRepository {
         return contacts
 
     }
+
+    override suspend fun deleteContact(lookupKey: String) {
+        TODO("Not yet implemented")
+    }
 }
 
 /**

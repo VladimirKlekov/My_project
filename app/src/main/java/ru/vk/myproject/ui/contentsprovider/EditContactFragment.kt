@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.lifecycleScope
@@ -55,9 +56,11 @@ class EditContactFragment : Fragment() {
         _binding = FragmentEditContactBinding.inflate(inflater, container, false)
         insertDataForEdit()
 
-
-
-
+        viewModel.messageContactChanged.observe(viewLifecycleOwner) {
+            if (it == true)
+                Toast.makeText(requireContext(), R.string.contact_changed, Toast.LENGTH_SHORT)
+                    .show()
+        }
 
         return binding.root
     }

@@ -3,6 +3,7 @@ package ru.vk.myproject.viewmodel
 import android.app.Application
 import android.graphics.Bitmap
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.viewModelScope
 import contacts.core.entities.Contact
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -16,6 +17,9 @@ class EditContactViewModel @Inject constructor(
 ) : AndroidViewModel(context) {
 
     private val repository = EditContactRepositoryIml(context)
+
+    val messageContactChanged: LiveData<Boolean>
+        get() = repository.messageContactChanged
 
     suspend fun getContact(lookupKey: String): Contact? {
         return repository.getContact(lookupKey)

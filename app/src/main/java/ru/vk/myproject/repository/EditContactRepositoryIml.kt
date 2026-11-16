@@ -2,6 +2,7 @@ package ru.vk.myproject.repository
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.lifecycle.MutableLiveData
 import contacts.core.Contacts
 import contacts.core.entities.Contact
 import contacts.core.entities.PhoneEntity
@@ -15,6 +16,8 @@ import javax.inject.Singleton
 
 @Singleton
 class EditContactRepositoryIml(private val context: Context) : EditContactRepository {
+
+    val messageContactChanged = MutableLiveData<Boolean>()
 
     override suspend fun getContact(lookupKey: String): Contact? {
         val contacts = Contacts(context)
@@ -64,7 +67,7 @@ class EditContactRepositoryIml(private val context: Context) : EditContactReposi
             .commit()
 
         if (updateResult.isSuccessful) {
-            println(" Контакт успешно обновлен")
+            messageContactChanged.value = true
         }
     }
 
