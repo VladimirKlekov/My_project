@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import dagger.hilt.android.AndroidEntryPoint
+import me.zhanghai.android.fastscroll.FastScrollerBuilder
 import ru.vk.myproject.R
 import ru.vk.myproject.adapter.ContactsAdapter
 import ru.vk.myproject.databinding.FragmentContactsBinding
@@ -27,7 +28,9 @@ class ContactsFragment : Fragment() {
     ): View {
         _binding = FragmentContactsBinding.inflate(inflater, container, false)
 
-
+        FastScrollerBuilder(binding.contactsRecyclerView)
+            .useMd2Style() // Современный крупный и удобный стиль ползунка (Material Design 2)
+            .build()
         adapter = ContactsAdapter(onItemClick = ::navigateToContactFragment)
         binding.contactsRecyclerView.adapter = adapter
         viewModel.listContacts.observe(viewLifecycleOwner) {

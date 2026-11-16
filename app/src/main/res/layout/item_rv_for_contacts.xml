@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/is_4dp"
+    android:layout_marginEnd="@dimen/is_14dp"
     app:cardCornerRadius="@dimen/is_16dp"
     app:cardElevation="@dimen/is_8dp"
     app:strokeColor="@color/white"

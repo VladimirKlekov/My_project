@@ -54,23 +54,21 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/is_0dp"
         android:layout_margin="@dimen/is_4dp"
-        android:layout_marginBottom="12dp"
-        android:padding="@dimen/is_8dp"
         android:background="@drawable/frame_for_button"
+        android:padding="@dimen/is_8dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toTopOf="@+id/contactSearchView"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/createContactButton" />
 
-
     <androidx.appcompat.widget.SearchView
         android:id="@+id/contactSearchView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/is_4dp"
-android:background="@drawable/frame_for_search_view"
-       app:layout_constraintBottom_toTopOf="@+id/exitButton"
+        android:background="@drawable/frame_for_search_view"
+        app:layout_constraintBottom_toTopOf="@+id/exitButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 

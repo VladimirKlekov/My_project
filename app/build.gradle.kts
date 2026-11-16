@@ -60,4 +60,5 @@ dependencies {
     implementation("io.coil-kt:coil:1.4.0")
 //    implementation("com.github.vestrel00:contacts-android:0.5.0")
     implementation("com.github.vestrel00.contacts-android:core:0.5.0")
+    implementation("me.zhanghai.android.fastscroll:library:1.3.0")
 }

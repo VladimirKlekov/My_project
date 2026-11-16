@@ -49,9 +49,8 @@ class EditContactRepositoryIml(private val context: Context) : EditContactReposi
                 this.givenName = givenName
                 this.familyName = familyName
             }
-            if (photo != null) {
-                primaryRawContact.setPhoto(PhotoData.from(photo))
-            }
+
+            primaryRawContact.setPhoto(PhotoData.from(photo))
 
             val existingPhone = primaryRawContact.phones.firstOrNull()
             if (existingPhone != null) {
