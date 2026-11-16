@@ -1,8 +1,10 @@
 package ru.vk.myproject.viewmodel
 
 import android.app.Application
+import android.graphics.Bitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import contacts.core.entities.Contact
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import ru.vk.myproject.repository.EditContactRepositoryIml
@@ -15,21 +17,19 @@ class EditContactViewModel @Inject constructor(
 
     private val repository = EditContactRepositoryIml(context)
 
-    fun updateContactByRawId(
-        contactId: String,
-        newName: String?,
-        newPhone: String?,
-        newEmail: String?,
-        newPhoto: String?
+    suspend fun getContact(lookupKey: String): Contact? {
+        return repository.getContact(lookupKey)
+    }
+
+    fun updateContact(
+        lookupKey: String,
+        giveName: String,
+        familyName: String,
+        phone: String,
+        photo: Bitmap
     ) {
         viewModelScope.launch {
-            repository.updateContactByRawId(
-                contactId,
-                newName,
-                newPhone,
-                newEmail,
-                newPhoto
-            )
+            repository.updateContact(lookupKey, giveName, familyName, phone, photo)
         }
     }
 }

@@ -1,58 +1,72 @@
 package ru.vk.myproject.repository
 
-
-import android.content.ContentValues
 import android.content.Context
-import android.provider.ContactsContract
+import android.graphics.Bitmap
+import contacts.core.Contacts
+import contacts.core.entities.Contact
+import contacts.core.entities.PhoneEntity
+import contacts.core.util.PhotoData
+import contacts.core.util.addPhone
+import contacts.core.util.phones
+import contacts.core.util.setName
+import contacts.core.util.setPhoto
 import ru.vk.myproject.interfeses.EditContactRepository
 import javax.inject.Singleton
 
 @Singleton
 class EditContactRepositoryIml(private val context: Context) : EditContactRepository {
 
-    override suspend fun updateContactByRawId(
-        contactId: String,
-        newName: String?,
-        newPhone: String?,
-        newEmail: String?,
-        newPhoto: String?
-    ) {
+    override suspend fun getContact(lookupKey: String): Contact? {
+        val contacts = Contacts(context)
+            .lookupQuery()
+            .whereLookupKeyMatches(lookupKey)
+            .find()
+            .firstOrNull()
 
-        context.contentResolver.apply {
-            if (!android.provider.ContactsContract.Contacts.CONTENT_URI.toString()
-                    .contains("_id")
-            ) {
-                throw SecurityException("Cannot update contacts from this provider")
+        return contacts
+    }
+
+    override suspend fun updateContact(
+        lookupKey: String,
+        givenName: String,
+        familyName: String,
+        phone: String,
+        photo: Bitmap
+    ) {
+        val contactsApi = Contacts(context)
+        val contact = contactsApi
+            .lookupQuery()
+            .whereLookupKeyMatches(lookupKey)
+            .find()
+            .firstOrNull() ?: return
+
+        val mutableContact = contact.mutableCopy {
+            setName {
+                this.givenName = givenName
+                this.familyName = familyName
+            }
+            setPhoto(PhotoData.from(photo))
+
+            val existingPhone = phones().firstOrNull()
+            if (existingPhone != null) {
+                existingPhone.number = phone
+            } else {
+                addPhone {
+                    number = phone
+                    type = PhoneEntity.Type.MOBILE
+                }
             }
         }
 
-        if (contactId.isEmpty()) {
-            throw IllegalArgumentException("Contact ID cannot be empty")
-        }
+        val updateResult = contactsApi
+            .update()
+            .contacts(mutableContact)
+            .commit()
 
-        val values = ContentValues()
-        if (newName?.isNotEmpty() ?: false) {
-            values.put(ContactsContract.CommonDataKinds.StructuredName.DISPLAY_NAME, newName)
+        if (updateResult.isSuccessful) {
+            println(" Контакт успешно обновлен")
         }
-        if (newPhone?.isNotEmpty() ?: false) {
-            values.put(ContactsContract.CommonDataKinds.Phone.NUMBER, newPhone)
-        }
-        if (newEmail?.isNotEmpty() ?: false) {
-            values.put(ContactsContract.CommonDataKinds.Email.ADDRESS, newEmail)
-        }
-        if (newPhoto?.isNotEmpty() ?: false) {
-            values.put(ContactsContract.CommonDataKinds.Photo.PHOTO, newPhoto)
-        }
-
-        val where =
-            "${ContactsContract.Data.CONTACT_ID} = ? AND ${ContactsContract.Data.MIMETYPE} = ?"
-        val whereArgs = arrayOf(contactId, ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE)
-
-        context.contentResolver.update(
-            ContactsContract.Data.CONTENT_URI,
-            values,
-            where,
-            whereArgs
-        )
     }
+
+
 }

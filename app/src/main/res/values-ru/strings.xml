@@ -33,4 +33,6 @@
     <string name="phone">Телефон</string>
     <string name="email">Email</string>
     <string name="save">Сохранить</string>
+    <string name="famaly">Фамилия</string>
+    <string name="family">Фамилия</string>
 </resources>

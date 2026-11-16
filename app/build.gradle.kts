@@ -58,4 +58,6 @@ dependencies {
     implementation(libs.hilt.android)
     ksp("com.google.dagger:hilt-android-compiler:2.60.1")
     implementation("io.coil-kt:coil:1.4.0")
+//    implementation("com.github.vestrel00:contacts-android:0.5.0")
+    implementation("com.github.vestrel00.contacts-android:core:0.5.0")
 }

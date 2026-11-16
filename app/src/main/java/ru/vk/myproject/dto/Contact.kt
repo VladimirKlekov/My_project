@@ -1,8 +1,8 @@
-package ru.vk.myproject.dto
-
-data class Contact(
-    val id: String,
-    val name: String?,
-    val phoneNumber: String?,
-    val photoUri: String?
-)
+//package ru.vk.myproject.dto
+//
+//data class Contact(
+//    val id: String,
+//    val name: String?,
+//    val phoneNumber: String?,
+//    val photoUri: String?
+//)

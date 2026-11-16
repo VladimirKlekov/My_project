@@ -12,6 +12,8 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import coil.load
 import coil.transform.CircleCropTransformation
+import contacts.core.util.phoneList
+import contacts.core.util.phones
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import ru.vk.myproject.R
@@ -27,7 +29,6 @@ class ContactFragment : Fragment() {
     private val binding get() = _binding!!
     private val args: ContactFragmentArgs by navArgs()
     private val viewModel: ContactViewModel by viewModels()
-    private lateinit var contact: ContactDetails
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,23 +41,30 @@ class ContactFragment : Fragment() {
         _binding = FragmentContactBinding.inflate(inflater, container, false)
 
         viewLifecycleOwner.lifecycleScope.launch {
-            contact = viewModel.getDataContactById(args.contactId)
-            if (contact.photoUri != null) {
-                binding.avatarImageView.load(contact.photoUri!!.toUri()) {
-                    crossfade(true)
-                    placeholder(R.drawable.ic_contact_24)
-                    error(R.drawable.ic_contact_24)
-                    transformations(CircleCropTransformation())
+            val contact = viewModel.getDataContactById(args.lookupKey)
+
+            if (contact != null) {
+                if (contact.photoUri != null) {
+                    binding.avatarImageView.load(contact.photoUri) {
+                        crossfade(true)
+                        placeholder(R.drawable.ic_contact_24)
+                        error(R.drawable.ic_contact_24)
+                        transformations(CircleCropTransformation())
+                    }
+                } else {
+                    binding.avatarImageView.setImageResource(R.drawable.ic_contact_24)
                 }
-            } else {
-                binding.avatarImageView.setImageResource(R.drawable.ic_contact_24)
-            }
-            binding.nameTextView.text = contact.name
-            binding.phoneTextView.text = contact.phoneNumbers.filterNotNull().firstOrNull()
-            if (contact.emails.isEmpty()) {
-                binding.emailTextView.setText(R.string.email_missing)
-            } else {
-                binding.emailTextView.text = contact.emails.first()
+
+
+                binding.nameTextView.text = contact.displayNamePrimary
+                contact.phoneList().forEach {
+                    if (it.number == null) {
+                        binding.phoneTextView.text = it.normalizedNumber
+                    } else {
+                        binding.phoneTextView.text = it.number
+                    }
+
+                }
             }
         }
 
@@ -73,21 +81,15 @@ class ContactFragment : Fragment() {
         }
 
         binding.editButton.setOnClickListener {
-            viewLifecycleOwner.lifecycleScope.launch {
-                contact = viewModel.getDataContactById(args.contactId)
-                findNavController().navigate(
-                    ContactFragmentDirections.actionContactFragmentToEditContactFragment(
-                        contactName = contact.name,
-                        contactId = contact.id,
-                        contactPhone = contact.phoneNumbers.firstOrNull(),
-                        contactPhotoUri = contact.photoUri,
-                        contactEmail = contact.emails.firstOrNull()
-                    )
-                )
-            }
+            navigateToEditContactFragment(args.lookupKey)
         }
     }
 
+    private fun navigateToEditContactFragment(lookupKey: String) {
+        findNavController().navigate(
+            ContactFragmentDirections.actionContactFragmentToEditContactFragment(lookupKey)
+        )
+    }
 
     override fun onDestroy() {
         super.onDestroy()

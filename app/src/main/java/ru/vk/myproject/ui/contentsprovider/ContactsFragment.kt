@@ -53,10 +53,10 @@ class ContactsFragment : Fragment() {
 
     }
 
-    private fun navigateToContactFragment(contactId: String) {
+    private fun navigateToContactFragment(lookupKey: String) {
         findNavController().navigate(
             ContactsFragmentDirections.actionContactsFragmentToContactFragment(
-                contactId
+                lookupKey
             )
         )
     }
@@ -65,7 +65,7 @@ class ContactsFragment : Fragment() {
         binding.contactSearchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
 
             override fun onQueryTextSubmit(query: String?): Boolean {
-                binding.contactSearchView.clearFocus() // Скрываем клавиатуру при нажатии "Поиск"
+                binding.contactSearchView.clearFocus() // Скрываю клавиатуру при нажатии "Поиск"
                 return true
             }
 
@@ -84,11 +84,10 @@ class ContactsFragment : Fragment() {
                 listContacts
             } else {
                 listContacts.filter { contact ->
-                    contact.name.contains(searchText, ignoreCase = true)
+                    contact.displayNamePrimary?.contains(searchText, ignoreCase = true) ?: false
                 }
             }
 
-            // Обновляем список и прокручиваем наверх при изменении результатов
             adapter.submitList(filteredList) {
                 binding.contactsRecyclerView.scrollToPosition(0)
             }
