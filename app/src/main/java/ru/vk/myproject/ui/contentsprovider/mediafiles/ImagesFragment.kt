@@ -9,10 +9,12 @@ import android.view.ViewGroup
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import me.zhanghai.android.fastscroll.FastScrollerBuilder
+import ru.vk.myproject.R
 import ru.vk.myproject.adapter.GalleryAdapter
 import ru.vk.myproject.databinding.FragmentImagesBinding
 import ru.vk.myproject.viewmodel.contentsprovider.mediafiles.ImagesViewModel
@@ -53,7 +55,14 @@ class ImagesFragment : Fragment() {
         return binding.root
     }
 
-    private fun setupRecyclerView(){
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.exitButton.setOnClickListener {
+            findNavController().navigate(R.id.action_imagesFragment_to_mediaFilesFragment)
+        }
+    }
+
+    private fun setupRecyclerView() {
         val columnsCount = 3 // Количество фото в одном ряду
 
         val gridLayoutManager = GridLayoutManager(requireContext(), columnsCount).apply {

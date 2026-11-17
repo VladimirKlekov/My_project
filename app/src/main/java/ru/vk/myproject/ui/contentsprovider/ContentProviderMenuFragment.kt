@@ -37,6 +37,10 @@ class ContentProviderMenuFragment : Fragment() {
         binding.mediaStoreButton.setOnClickListener {
             findNavController().navigate(R.id.action_contentProviderMenuFragment_to_mediaFilesFragment)
         }
+
+        binding.calendarButton.setOnClickListener {
+            findNavController().navigate(R.id.action_contentProviderMenuFragment_to_calendarFragment)
+        }
     }
 
     override fun onDestroy() {

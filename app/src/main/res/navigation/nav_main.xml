@@ -55,6 +55,9 @@
         <action
             android:id="@+id/action_contentProviderMenuFragment_to_mediaFilesFragment"
             app:destination="@id/mediaFilesFragment" />
+        <action
+            android:id="@+id/action_contentProviderMenuFragment_to_calendarFragment"
+            app:destination="@id/calendarFragment" />
     </fragment>
     <fragment
         android:id="@+id/contactFragment"
@@ -112,5 +115,14 @@
         <action
             android:id="@+id/action_imagesFragment_to_mediaFilesFragment"
             app:destination="@id/mediaFilesFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/calendarFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.calendar.CalendarFragment"
+        android:label="fragment_calendar"
+        tools:layout="@layout/fragment_calendar" >
+        <action
+            android:id="@+id/action_calendarFragment_to_contentProviderMenuFragment"
+            app:destination="@id/contentProviderMenuFragment" />
     </fragment>
 </navigation>
