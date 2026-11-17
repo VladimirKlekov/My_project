@@ -13,7 +13,7 @@ import me.zhanghai.android.fastscroll.FastScrollerBuilder
 import ru.vk.myproject.R
 import ru.vk.myproject.adapter.ContactsAdapter
 import ru.vk.myproject.databinding.FragmentContactsBinding
-import ru.vk.myproject.viewmodel.ContactsViewModel
+import ru.vk.myproject.viewmodel.contentsprovider.contacts.ContactsViewModel
 
 @AndroidEntryPoint
 class ContactsFragment : Fragment() {

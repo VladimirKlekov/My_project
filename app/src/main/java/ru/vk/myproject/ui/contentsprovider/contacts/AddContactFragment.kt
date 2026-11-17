@@ -20,7 +20,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentAddContactBinding
-import ru.vk.myproject.viewmodel.AddContactViewModel
+import ru.vk.myproject.viewmodel.contentsprovider.contacts.AddContactViewModel
 
 @AndroidEntryPoint
 class AddContactFragment : Fragment() {

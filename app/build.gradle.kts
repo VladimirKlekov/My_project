@@ -57,8 +57,14 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp("com.google.dagger:hilt-android-compiler:2.60.1")
+
+    //image uri Bitmap
     implementation("io.coil-kt:coil:1.4.0")
-//    implementation("com.github.vestrel00:contacts-android:0.5.0")
+
+    //Contacts
     implementation("com.github.vestrel00.contacts-android:core:0.5.0")
+
+    //fastscroll for RW
     implementation("me.zhanghai.android.fastscroll:library:1.3.0")
+
 }

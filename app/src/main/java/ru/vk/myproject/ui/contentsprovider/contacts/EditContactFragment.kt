@@ -25,7 +25,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentEditContactBinding
-import ru.vk.myproject.viewmodel.EditContactViewModel
+import ru.vk.myproject.viewmodel.contentsprovider.contacts.EditContactViewModel
 
 @AndroidEntryPoint
 class EditContactFragment : Fragment() {

@@ -40,4 +40,8 @@
     <string name="contact_added">Контакт добавлен</string>
     <string name="error_adding_contact">Ошибка добавления контакта</string>
     <string name="fill_all_fields">Заполните все поля</string>
+    <string name="images">Изображения</string>
+    <string name="video">Видео</string>
+    <string name="audio">Аудио</string>
+    <string name="media_files">Медиа файлы</string>
 </resources>

@@ -1,18 +1,14 @@
 package ru.vk.myproject.ui
 
-
 import android.Manifest
-import android.content.pm.PackageManager
 import android.os.Bundle
-import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.fragment.NavHostFragment
 import dagger.hilt.android.AndroidEntryPoint
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.ActivityAppBinding
+import ru.vk.myproject.permission.PermissionManager
 import ru.vk.myproject.storage.ThemeSharePreferences
 
 @AndroidEntryPoint
@@ -22,22 +18,7 @@ class AppActivity : AppCompatActivity() {
         get() = _binding!!
 
     private lateinit var themePreferences: ThemeSharePreferences
-
-    private val requestPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
-            val readGranted = permissions[Manifest.permission.READ_CONTACTS] ?: false
-            val writeGranted = permissions[Manifest.permission.WRITE_CONTACTS] ?: false
-            val getAccountsGranted = permissions[Manifest.permission.GET_ACCOUNTS] ?: false
-
-            when {
-                readGranted && writeGranted && getAccountsGranted-> {
-                    Toast.makeText(this, getString(R.string.permission_granted), Toast.LENGTH_SHORT).show()
-                }
-                else -> {
-                    Toast.makeText(this, getString(R.string.permission_denied), Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
+    private lateinit var permissionManager: PermissionManager
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,12 +28,40 @@ class AppActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         _binding = ActivityAppBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        checkAndRequestContactsPermissions()
+        permission()
         hideNavigationViewInFragments()
 
     }
 
+
+    private fun permission() {
+        permissionManager = PermissionManager(this, this)
+
+        permissionManager.request(
+            Manifest.permission.CAMERA,
+            Manifest.permission.RECORD_AUDIO,
+            Manifest.permission.READ_CONTACTS,
+            Manifest.permission.WRITE_CONTACTS,
+            Manifest.permission.GET_ACCOUNTS,
+
+            ) { isAllGranted, deniedList ->
+            if (isAllGranted) {
+                // Все разрешения получены
+            } else {
+                // Обработка отказа (deniedList содержит список невыданных прав)
+                showRationaleOrSettings(deniedList)
+            }
+        }
+    }
+
+
+    private fun showRationaleOrSettings(denied: List<String>) {
+        // Если система больше не показывает диалог, отправляем в настройки
+        val permanentlyDenied = denied.any { !shouldShowRequestPermissionRationale(it) }
+        if (permanentlyDenied) {
+            permissionManager.openAppSettings()
+        }
+    }
 
     private fun hideNavigationViewInFragments() {
         val navHostFragment = supportFragmentManager
@@ -61,6 +70,8 @@ class AppActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
+                R.id.imagesFragment,
+                R.id.mediaFilesFragment,
                 R.id.contactFragment,
                 R.id.addContactFragment,
                 R.id.editContactFragment,
@@ -77,44 +88,6 @@ class AppActivity : AppCompatActivity() {
             }
         }
     }
-    private fun checkAndRequestContactsPermissions() {
-        val readPermission = ContextCompat.checkSelfPermission(
-            this,
-            Manifest.permission.READ_CONTACTS
-        )
-        val writePermission = ContextCompat.checkSelfPermission(
-            this,
-            Manifest.permission.WRITE_CONTACTS
-        )
-        val getAccounts = ContextCompat.checkSelfPermission(
-            this,
-            Manifest.permission.GET_ACCOUNTS
-        )
-
-        val permissionsToRequest = mutableListOf<String>()
-
-        if (readPermission != PackageManager.PERMISSION_GRANTED) {
-            permissionsToRequest.add(Manifest.permission.READ_CONTACTS)
-        }
-        if (writePermission != PackageManager.PERMISSION_GRANTED) {
-            permissionsToRequest.add(Manifest.permission.WRITE_CONTACTS)
-        }
-        if (getAccounts != PackageManager.PERMISSION_GRANTED) {
-            permissionsToRequest.add(Manifest.permission.GET_ACCOUNTS)
-        }
-
-        if (permissionsToRequest.isNotEmpty()) {
-
-            requestPermissionLauncher.launch(permissionsToRequest.toTypedArray())
-        } else {
-            // Разрешения уже были выданы ранее
-
-        }
-    }
-
-
-
-
 
     override fun onDestroy() {
         super.onDestroy()

@@ -1,4 +1,4 @@
-package ru.vk.myproject.ui.contentsprovider.contacts
+package ru.vk.myproject.ui.contentsprovider
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -32,7 +32,10 @@ class ContentProviderMenuFragment : Fragment() {
 
         binding.contactsButton.setOnClickListener {
             findNavController().navigate(R.id.action_contentProviderMenuFragment_to_contactsFragment)
+        }
 
+        binding.mediaStoreButton.setOnClickListener {
+            findNavController().navigate(R.id.action_contentProviderMenuFragment_to_mediaFilesFragment)
         }
     }
 

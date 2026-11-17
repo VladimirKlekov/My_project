@@ -1,4 +1,4 @@
-package ru.vk.myproject.viewmodel
+package ru.vk.myproject.viewmodel.contentsprovider.contacts
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel

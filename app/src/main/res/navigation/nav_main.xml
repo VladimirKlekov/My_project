@@ -43,7 +43,7 @@
     </fragment>
     <fragment
         android:id="@+id/contentProviderMenuFragment"
-        android:name="ru.vk.myproject.ui.contentsprovider.contacts.ContentProviderMenuFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.ContentProviderMenuFragment"
         android:label="fragment_content_provider_menu"
         tools:layout="@layout/fragment_content_provider_menu" >
         <action
@@ -52,6 +52,9 @@
         <action
             android:id="@+id/action_contentProviderMenuFragment_to_mainFragment"
             app:destination="@id/mainFragment" />
+        <action
+            android:id="@+id/action_contentProviderMenuFragment_to_mediaFilesFragment"
+            app:destination="@id/mediaFilesFragment" />
     </fragment>
     <fragment
         android:id="@+id/contactFragment"
@@ -88,5 +91,26 @@
         <action
             android:id="@+id/action_addContactFragment_to_contactsFragment"
             app:destination="@id/contactsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/mediaFilesFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.mediafiles.MediaFilesFragment"
+        android:label="fragment_media_files"
+        tools:layout="@layout/fragment_media_files" >
+        <action
+            android:id="@+id/action_mediaFilesFragment_to_contentProviderMenuFragment"
+            app:destination="@id/contentProviderMenuFragment" />
+        <action
+            android:id="@+id/action_mediaFilesFragment_to_imagesFragment"
+            app:destination="@id/imagesFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/imagesFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.mediafiles.ImagesFragment"
+        android:label="fragment_images"
+        tools:layout="@layout/fragment_images" >
+        <action
+            android:id="@+id/action_imagesFragment_to_mediaFilesFragment"
+            app:destination="@id/mediaFilesFragment" />
     </fragment>
 </navigation>

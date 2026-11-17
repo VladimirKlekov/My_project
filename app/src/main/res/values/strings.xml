@@ -39,4 +39,10 @@
     <string name="contact_added">Contact added</string>
     <string name="error_adding_contact">Error adding a contact</string>
     <string name="fill_all_fields">Fill in all the fields</string>
+    <string name="images">Images</string>
+    <string name="video">Video</string>
+    <string name="audio">Audio</string>
+    <string name="media_files">Media files</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
