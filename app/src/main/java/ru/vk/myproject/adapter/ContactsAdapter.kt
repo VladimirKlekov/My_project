@@ -12,7 +12,6 @@ import contacts.core.entities.Contact
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.ItemRvForContactsBinding
 
-
 class ContactsAdapter(private val onItemClick: (Long) -> Unit) :
     ListAdapter<Contact, ContactsViewHolder>(ContactsDiffCallback()) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ContactsViewHolder {

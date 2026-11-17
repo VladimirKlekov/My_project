@@ -39,6 +39,10 @@ class AppActivity : AppCompatActivity() {
 
         permissionManager.request(
             Manifest.permission.CAMERA,
+            Manifest.permission.READ_EXTERNAL_STORAGE,
+            Manifest.permission.READ_MEDIA_IMAGES,
+            Manifest.permission.READ_MEDIA_VIDEO,
+            Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED,
             Manifest.permission.RECORD_AUDIO,
             Manifest.permission.READ_CONTACTS,
             Manifest.permission.WRITE_CONTACTS,
@@ -49,7 +53,7 @@ class AppActivity : AppCompatActivity() {
                 // Все разрешения получены
             } else {
                 // Обработка отказа (deniedList содержит список невыданных прав)
-                showRationaleOrSettings(deniedList)
+//                showRationaleOrSettings(deniedList)
             }
         }
     }

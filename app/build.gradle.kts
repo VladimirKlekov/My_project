@@ -8,7 +8,7 @@ plugins {
 android {
     namespace = "ru.vk.myproject"
     compileSdk {
-        version = release(36)
+        version = release(37)
     }
 
     defaultConfig {
@@ -67,4 +67,5 @@ dependencies {
     //fastscroll for RW
     implementation("me.zhanghai.android.fastscroll:library:1.3.0")
 
+    implementation("com.github.bumptech.glide:glide:5.0.10")
 }

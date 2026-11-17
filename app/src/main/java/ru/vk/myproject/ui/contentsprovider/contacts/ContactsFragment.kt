@@ -29,7 +29,7 @@ class ContactsFragment : Fragment() {
         _binding = FragmentContactsBinding.inflate(inflater, container, false)
 
         FastScrollerBuilder(binding.contactsRecyclerView)
-            .useMd2Style() // Современный крупный и удобный стиль ползунка (Material Design 2)
+            .useMd2Style()
             .build()
         adapter = ContactsAdapter(onItemClick = ::navigateToContactFragment)
         binding.contactsRecyclerView.adapter = adapter
