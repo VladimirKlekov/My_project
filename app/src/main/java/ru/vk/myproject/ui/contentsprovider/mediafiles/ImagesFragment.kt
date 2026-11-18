@@ -39,7 +39,12 @@ class ImagesFragment : Fragment() {
 
 
         galleryAdapter = GalleryAdapter { photoItem ->
-            // Обработка клика по фото
+            findNavController().navigate(
+                ImagesFragmentDirections.actionImagesFragmentToImageFragment(
+                    photoItem.dateTakenMillis,
+                    photoItem.uri
+                )
+            )
         }
 
         setupRecyclerView()

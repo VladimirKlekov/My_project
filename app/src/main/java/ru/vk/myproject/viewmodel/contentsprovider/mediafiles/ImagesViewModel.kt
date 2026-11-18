@@ -10,18 +10,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import ru.vk.myproject.dto.MediaImage
-import ru.vk.myproject.dto.RawPhoto
 import ru.vk.myproject.dto.groupPhotosByDate
 import ru.vk.myproject.interfeses.mediafiles.GalleryItem
-import ru.vk.myproject.repository.contentsprovider.mediafiles.ImageRepositoryImpl
+import ru.vk.myproject.repository.contentsprovider.mediafiles.ImagesRepositoryImpl
 import javax.inject.Inject
 
 @HiltViewModel
 class ImagesViewModel @Inject constructor(
     context: Application
 ) : AndroidViewModel(context) {
-    private val repository = ImageRepositoryImpl(context)
+    private val repository = ImagesRepositoryImpl(context)
 
     private val _galleryItems = MutableStateFlow<List<GalleryItem>>(emptyList())
     val galleryItems: StateFlow<List<GalleryItem>> = _galleryItems.asStateFlow()

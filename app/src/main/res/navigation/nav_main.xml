@@ -118,6 +118,9 @@
         <action
             android:id="@+id/action_imagesFragment_to_mediaFilesFragment"
             app:destination="@id/mediaFilesFragment" />
+        <action
+            android:id="@+id/action_imagesFragment_to_imageFragment"
+            app:destination="@id/imageFragment" />
     </fragment>
     <fragment
         android:id="@+id/calendarFragment"
@@ -136,5 +139,20 @@
         <action
             android:id="@+id/action_alarmFragment_to_contentProviderMenuFragment"
             app:destination="@id/contentProviderMenuFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/imageFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.mediafiles.ImageFragment"
+        android:label="fragment_image"
+        tools:layout="@layout/fragment_image" >
+        <action
+            android:id="@+id/action_imageFragment_to_imagesFragment"
+            app:destination="@id/imagesFragment" />
+        <argument
+            android:name="date"
+            app:argType="long" />
+        <argument
+            android:name="uri"
+            app:argType="android.net.Uri" />
     </fragment>
 </navigation>

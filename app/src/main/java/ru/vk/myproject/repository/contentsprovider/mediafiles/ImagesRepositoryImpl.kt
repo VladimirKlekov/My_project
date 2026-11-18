@@ -6,11 +6,11 @@ import android.provider.MediaStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import ru.vk.myproject.dto.RawPhoto
-import ru.vk.myproject.interfeses.mediafiles.ImageRepository
+import ru.vk.myproject.interfeses.mediafiles.ImagesRepository
 import javax.inject.Singleton
 
 @Singleton
-class ImageRepositoryImpl(private val context: Context): ImageRepository {
+class ImagesRepositoryImpl(private val context: Context): ImagesRepository {
 
     override suspend fun loadImagesFromMediaStore(): List<RawPhoto> = withContext(Dispatchers.IO) {
         val photos = mutableListOf<RawPhoto>()
