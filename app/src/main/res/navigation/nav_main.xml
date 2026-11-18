@@ -58,6 +58,9 @@
         <action
             android:id="@+id/action_contentProviderMenuFragment_to_calendarFragment"
             app:destination="@id/calendarFragment" />
+        <action
+            android:id="@+id/action_contentProviderMenuFragment_to_alarmFragment"
+            app:destination="@id/alarmFragment" />
     </fragment>
     <fragment
         android:id="@+id/contactFragment"
@@ -123,6 +126,15 @@
         tools:layout="@layout/fragment_calendar" >
         <action
             android:id="@+id/action_calendarFragment_to_contentProviderMenuFragment"
+            app:destination="@id/contentProviderMenuFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/alarmFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.alarm.AlarmFragment"
+        android:label="fragment_alarm"
+        tools:layout="@layout/fragment_alarm" >
+        <action
+            android:id="@+id/action_alarmFragment_to_contentProviderMenuFragment"
             app:destination="@id/contentProviderMenuFragment" />
     </fragment>
 </navigation>

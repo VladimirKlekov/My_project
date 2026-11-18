@@ -46,4 +46,6 @@
     <string name="media_files">Медиа файлы</string>
     <string name="size">Размер</string>
     <string name="date_added">Дата создания</string>
+    <string name="set_alarm">Установить будильник</string>
+    <string name="сancel_alarm">Отменить будильник</string>
 </resources>

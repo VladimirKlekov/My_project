@@ -1,6 +1,7 @@
 package ru.vk.myproject.ui
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.drawerlayout.widget.DrawerLayout
@@ -34,6 +35,7 @@ class AppActivity : AppCompatActivity() {
     }
 
 
+    @SuppressLint("InlinedApi")
     private fun permission() {
         permissionManager = PermissionManager(this, this)
 
@@ -47,6 +49,10 @@ class AppActivity : AppCompatActivity() {
             Manifest.permission.READ_CONTACTS,
             Manifest.permission.WRITE_CONTACTS,
             Manifest.permission.GET_ACCOUNTS,
+            Manifest.permission.SCHEDULE_EXACT_ALARM,
+            Manifest.permission.USE_EXACT_ALARM,
+            Manifest.permission.VIBRATE,
+            Manifest.permission.POST_NOTIFICATIONS,
 
             ) { isAllGranted, deniedList ->
             if (isAllGranted) {
@@ -74,6 +80,8 @@ class AppActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
+                R.id.alarmFragment,
+                R.id.calendarFragment,
                 R.id.imagesFragment,
                 R.id.mediaFilesFragment,
                 R.id.contactFragment,

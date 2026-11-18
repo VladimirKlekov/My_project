@@ -41,6 +41,9 @@ class ContentProviderMenuFragment : Fragment() {
         binding.calendarButton.setOnClickListener {
             findNavController().navigate(R.id.action_contentProviderMenuFragment_to_calendarFragment)
         }
+        binding.alarmClockButton.setOnClickListener {
+            findNavController().navigate(R.id.action_contentProviderMenuFragment_to_alarmFragment)
+        }
     }
 
     override fun onDestroy() {

@@ -36,6 +36,10 @@ class MediaFilesFragment : Fragment() {
         binding.imagesButton.setOnClickListener {
             findNavController().navigate(R.id.action_mediaFilesFragment_to_imagesFragment)
         }
+
+        binding.exitButton.setOnClickListener {
+            findNavController().navigate(R.id.action_mediaFilesFragment_to_contentProviderMenuFragment)
+        }
     }
 
     override fun onDestroy() {

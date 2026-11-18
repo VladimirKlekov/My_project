@@ -8,6 +8,13 @@
     <!-- Доступ к контактам сохраненного аккаунта -->
     <uses-permission android:name="android.permission.GET_ACCOUNTS" />
 
+    <!-- Будильник + вибрация + уведомления -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"
+        tools:ignore="ExactAlarmPolicy" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!-- Галерея (Фото и Видео) -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
@@ -56,6 +63,12 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme.Light">
+
+        <receiver
+            android:name=".ui.contentsprovider.alarm.AlarmReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
         <activity
             android:name=".ui.AppActivity"
             android:exported="true"
