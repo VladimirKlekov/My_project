@@ -40,13 +40,13 @@ class VideosRepositoryImpl(private val context: Context) : VideosRepository {
 
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(idColumn)
-                val name = cursor.getString(nameColumn)?: "Без названия"
+                val name = cursor.getString(nameColumn) ?: "Без названия"
                 val duration = cursor.getInt(durationColumn)
                 val dateAdded = cursor.getLong(dateAddedColumn)
                 //  URI для доступа к конкретному файлу
                 val contentUri: Uri = ContentUris.withAppendedId(collection, id)
 
-                videoList.add(RawVideo(id, contentUri,name, duration, dateAdded))
+                videoList.add(RawVideo(id, contentUri, name, duration, dateAdded))
             }
         }
         return videoList

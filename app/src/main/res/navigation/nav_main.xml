@@ -166,5 +166,20 @@
         <action
             android:id="@+id/action_videosFragment_to_mediaFilesFragment"
             app:destination="@id/mediaFilesFragment" />
+        <action
+            android:id="@+id/action_videosFragment_to_videoFragment"
+            app:destination="@id/videoFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/videoFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.mediafiles.VideoFragment"
+        android:label="fragment_video"
+        tools:layout="@layout/fragment_video" >
+        <action
+            android:id="@+id/action_videoFragment_to_videosFragment"
+            app:destination="@id/videosFragment" />
+        <argument
+            android:name="contentUri"
+            app:argType="android.net.Uri" />
     </fragment>
 </navigation>

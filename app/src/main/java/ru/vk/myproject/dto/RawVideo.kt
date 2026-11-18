@@ -1,7 +1,8 @@
+@file:Suppress("DEPRECATION")
+
 package ru.vk.myproject.dto
 
 import android.net.Uri
-import ru.vk.myproject.interfeses.mediafiles.GalleryItemPhoto
 import ru.vk.myproject.interfeses.mediafiles.GalleryItemVideo
 import java.text.SimpleDateFormat
 import java.util.Date

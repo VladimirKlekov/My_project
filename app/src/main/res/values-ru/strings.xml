@@ -48,4 +48,5 @@
     <string name="date_added">Дата создания</string>
     <string name="set_alarm">Установить будильник</string>
     <string name="сancel_alarm">Отменить будильник</string>
+    <string name="watching_video">Просмотр видео</string>
 </resources>

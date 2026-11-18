@@ -37,7 +37,6 @@ class ImagesFragment : Fragment() {
             .useMd2Style()
             .build()
 
-
         galleryAdapter = GalleryAdapter { photoItem ->
             findNavController().navigate(
                 ImagesFragmentDirections.actionImagesFragmentToImageFragment(
@@ -90,7 +89,6 @@ class ImagesFragment : Fragment() {
             setHasFixedSize(true)
         }
     }
-
 
     override fun onDestroy() {
         super.onDestroy()

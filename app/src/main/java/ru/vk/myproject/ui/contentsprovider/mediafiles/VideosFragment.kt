@@ -9,10 +9,12 @@ import android.view.ViewGroup
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import me.zhanghai.android.fastscroll.FastScrollerBuilder
+import ru.vk.myproject.R
 import ru.vk.myproject.adapter.VideoAdapter
 import ru.vk.myproject.databinding.FragmentVideosBinding
 import ru.vk.myproject.viewmodel.contentsprovider.mediafiles.VideosViewModel
@@ -26,10 +28,6 @@ class VideosFragment : Fragment() {
     private val viewModel: VideosViewModel by viewModels()
     private lateinit var videoAdapter: VideoAdapter
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -40,14 +38,12 @@ class VideosFragment : Fragment() {
             .useMd2Style()
             .build()
 
-
         videoAdapter = VideoAdapter { videoItem ->
-//            findNavController().navigate(
-//                ImagesFragmentDirections.actionImagesFragmentToImageFragment(
-//                    photoItem.dateTakenMillis,
-//                    photoItem.uri
-//                )
-//            )
+            findNavController().navigate(
+                VideosFragmentDirections.actionVideosFragmentToVideoFragment(
+                    videoItem.uri
+                )
+            )
         }
 
         setupRecyclerView()
@@ -61,6 +57,13 @@ class VideosFragment : Fragment() {
         }
 
         return binging.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binging.exitButton.setOnClickListener {
+            findNavController().navigate(R.id.action_videosFragment_to_mediaFilesFragment)
+        }
     }
 
     private fun setupRecyclerView() {

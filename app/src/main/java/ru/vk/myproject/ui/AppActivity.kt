@@ -34,7 +34,6 @@ class AppActivity : AppCompatActivity() {
 
     }
 
-
     @SuppressLint("InlinedApi")
     private fun permission() {
         permissionManager = PermissionManager(this, this)
@@ -80,6 +79,7 @@ class AppActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
+                R.id.videoFragment,
                 R.id.videosFragment,
                 R.id.imageFragment,
                 R.id.alarmFragment,
