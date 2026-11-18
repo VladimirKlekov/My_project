@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/is_4dp"
+    android:background="@color/basic"
+    android:padding="@dimen/is_1dp"
+    app:cardCornerRadius="@dimen/is_16dp"
+    app:cardElevation="@dimen/is_8dp"
+    app:strokeColor="@color/white"
+    app:strokeWidth="@dimen/is_2dp">
+
+    <FrameLayout
+        android:id="@+id/videoContainer"
+        android:layout_width="@dimen/is_0dp"
+        android:layout_height="@dimen/is_0dp"
+        android:background="@color/black"
+        app:layout_constraintDimensionRatio="16:9"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="VisualLintBounds">
+
+        <ImageView
+            android:id="@+id/videoImageView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            tools:ignore="ContentDescription"
+            tools:src="@tools:sample/backgrounds/scenic" />
+
+        <ImageView
+            android:id="@+id/iconPlayImageView"
+            android:layout_width="@dimen/is_48dp"
+            android:layout_height="@dimen/is_48dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_circle_translucent"
+            android:padding="@dimen/size_12sp"
+            android:src="@android:drawable/ic_media_play"
+            app:tint="@color/white"
+            tools:ignore="ContentDescription" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

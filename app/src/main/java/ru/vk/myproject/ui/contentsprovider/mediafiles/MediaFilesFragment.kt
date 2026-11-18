@@ -37,6 +37,10 @@ class MediaFilesFragment : Fragment() {
             findNavController().navigate(R.id.action_mediaFilesFragment_to_imagesFragment)
         }
 
+        binding.videoButton.setOnClickListener {
+            findNavController().navigate(R.id.action_mediaFilesFragment_to_videosFragment)
+        }
+
         binding.exitButton.setOnClickListener {
             findNavController().navigate(R.id.action_mediaFilesFragment_to_contentProviderMenuFragment)
         }

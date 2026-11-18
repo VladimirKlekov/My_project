@@ -8,12 +8,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import ru.vk.myproject.databinding.ItemGalleryDateHeaderBinding
 import ru.vk.myproject.databinding.ItemGalleryPhotoBinding
-import ru.vk.myproject.interfeses.mediafiles.GalleryItem
+import ru.vk.myproject.interfeses.mediafiles.GalleryItemPhoto
 
 
 class GalleryAdapter(
-    private val onPhotoClick: (GalleryItem.PhotoItem) -> Unit
-) : ListAdapter<GalleryItem, RecyclerView.ViewHolder>(PhotoDiffCallback()) {
+    private val onPhotoClick: (GalleryItemPhoto.PhotoItem) -> Unit
+) : ListAdapter<GalleryItemPhoto, RecyclerView.ViewHolder>(PhotoDiffCallback()) {
 
     companion object {
         const val TYPE_HEADER = 0
@@ -22,8 +22,8 @@ class GalleryAdapter(
 
     override fun getItemViewType(position: Int): Int {
         return when (getItem(position)) {
-            is GalleryItem.DateHeader -> TYPE_HEADER
-            is GalleryItem.PhotoItem -> TYPE_PHOTO
+            is GalleryItemPhoto.DateHeader -> TYPE_HEADER
+            is GalleryItemPhoto.PhotoItem -> TYPE_PHOTO
         }
     }
 
@@ -46,8 +46,8 @@ class GalleryAdapter(
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val item = getItem(position)) {
-            is GalleryItem.DateHeader -> (holder as HeaderViewHolder).bind(item)
-            is GalleryItem.PhotoItem -> (holder as PhotoViewHolder).bind(item)
+            is GalleryItemPhoto.DateHeader -> (holder as HeaderViewHolder).bind(item)
+            is GalleryItemPhoto.PhotoItem -> (holder as PhotoViewHolder).bind(item)
         }
     }
 
@@ -55,17 +55,17 @@ class GalleryAdapter(
         private val binding: ItemGalleryDateHeaderBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: GalleryItem.DateHeader) {
+        fun bind(item: GalleryItemPhoto.DateHeader) {
             binding.dateAddedTextView.text = item.dateTitle
         }
     }
 
     class PhotoViewHolder(
         private val binding: ItemGalleryPhotoBinding,
-        private val onClick: (GalleryItem.PhotoItem) -> Unit
+        private val onClick: (GalleryItemPhoto.PhotoItem) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: GalleryItem.PhotoItem) {
+        fun bind(item: GalleryItemPhoto.PhotoItem) {
             Glide.with(binding.photoImageView.context)
                 .load(item.uri)
                 .centerCrop()
@@ -77,12 +77,12 @@ class GalleryAdapter(
         }
     }
 
-    class PhotoDiffCallback : DiffUtil.ItemCallback<GalleryItem>() {
-        override fun areItemsTheSame(oldItem: GalleryItem, newItem: GalleryItem): Boolean {
+    class PhotoDiffCallback : DiffUtil.ItemCallback<GalleryItemPhoto>() {
+        override fun areItemsTheSame(oldItem: GalleryItemPhoto, newItem: GalleryItemPhoto): Boolean {
             return oldItem.id == newItem.id
         }
 
-        override fun areContentsTheSame(oldItem: GalleryItem, newItem: GalleryItem): Boolean {
+        override fun areContentsTheSame(oldItem: GalleryItemPhoto, newItem: GalleryItemPhoto): Boolean {
             return oldItem == newItem
         }
     }

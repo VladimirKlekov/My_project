@@ -1,14 +1,14 @@
 package ru.vk.myproject.dto
 
 import android.net.Uri
-import ru.vk.myproject.interfeses.mediafiles.GalleryItem
+import ru.vk.myproject.interfeses.mediafiles.GalleryItemPhoto
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 data class RawPhoto(val id: Long, val uri: Uri, val dateAddedSeconds: Long)
 
-fun groupPhotosByDate(photos: List<RawPhoto>): List<GalleryItem> {
+fun groupPhotosByDate(photos: List<RawPhoto>): List<GalleryItemPhoto> {
     val dateFormat = SimpleDateFormat("d MMMM yyyy", Locale("ru"))
 
     return photos
@@ -18,9 +18,9 @@ fun groupPhotosByDate(photos: List<RawPhoto>): List<GalleryItem> {
             dateFormat.format(Date(photo.dateAddedSeconds * 1000L))
         }
         .flatMap { (dateString, photosInDay) ->
-            val header = GalleryItem.DateHeader(dateString)
+            val header = GalleryItemPhoto.DateHeader(dateString)
             val items = photosInDay.map {
-                GalleryItem.PhotoItem(it.id, it.uri, it.dateAddedSeconds * 1000L)
+                GalleryItemPhoto.PhotoItem(it.id, it.uri, it.dateAddedSeconds * 1000L)
             }
             listOf(header) + items
         }

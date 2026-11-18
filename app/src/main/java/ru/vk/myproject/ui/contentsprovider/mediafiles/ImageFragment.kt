@@ -7,10 +7,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
-import androidx.navigation.NavArgs
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
+import dagger.hilt.android.AndroidEntryPoint
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentImageBinding
 import java.time.Instant
@@ -18,17 +18,12 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-
+@AndroidEntryPoint
 class ImageFragment : Fragment() {
     private var _binding: FragmentImageBinding? = null
     private val binding get() = _binding!!
 
     private val args: ImageFragmentArgs by navArgs()
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -50,7 +45,6 @@ class ImageFragment : Fragment() {
         val instant = Instant.ofEpochMilli(args.date)
         val localDateTime = LocalDateTime.ofInstant(instant, ZoneId.systemDefault())
         binding.dateTextView.text = localDateTime.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
-
 
         Glide.with(binding.photoImageView.context)
             .load(args.uri)

@@ -109,6 +109,9 @@
         <action
             android:id="@+id/action_mediaFilesFragment_to_imagesFragment"
             app:destination="@id/imagesFragment" />
+        <action
+            android:id="@+id/action_mediaFilesFragment_to_videosFragment"
+            app:destination="@id/videosFragment" />
     </fragment>
     <fragment
         android:id="@+id/imagesFragment"
@@ -154,5 +157,14 @@
         <argument
             android:name="uri"
             app:argType="android.net.Uri" />
+    </fragment>
+    <fragment
+        android:id="@+id/videosFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.mediafiles.VideosFragment"
+        android:label="fragment_videos"
+        tools:layout="@layout/fragment_videos" >
+        <action
+            android:id="@+id/action_videosFragment_to_mediaFilesFragment"
+            app:destination="@id/mediaFilesFragment" />
     </fragment>
 </navigation>

@@ -2,12 +2,12 @@ package ru.vk.myproject.interfeses.mediafiles
 
 import android.net.Uri
 
-sealed interface GalleryItem {
+sealed interface GalleryItemPhoto {
     val id: String
 
     data class DateHeader(
         val dateTitle: String
-    ) : GalleryItem {
+    ) : GalleryItemPhoto {
         override val id: String = "header_$dateTitle"
     }
 
@@ -15,7 +15,7 @@ sealed interface GalleryItem {
         val photoId: Long,
         val uri: Uri,
         val dateTakenMillis: Long
-    ) : GalleryItem {
+    ) : GalleryItemPhoto {
         override val id: String = "photo_$photoId"
     }
 }

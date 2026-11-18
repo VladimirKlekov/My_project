@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.vk.myproject.dto.groupPhotosByDate
-import ru.vk.myproject.interfeses.mediafiles.GalleryItem
+import ru.vk.myproject.interfeses.mediafiles.GalleryItemPhoto
 import ru.vk.myproject.repository.contentsprovider.mediafiles.ImagesRepositoryImpl
 import javax.inject.Inject
 
@@ -21,8 +21,8 @@ class ImagesViewModel @Inject constructor(
 ) : AndroidViewModel(context) {
     private val repository = ImagesRepositoryImpl(context)
 
-    private val _galleryItems = MutableStateFlow<List<GalleryItem>>(emptyList())
-    val galleryItems: StateFlow<List<GalleryItem>> = _galleryItems.asStateFlow()
+    private val _galleryItems = MutableStateFlow<List<GalleryItemPhoto>>(emptyList())
+    val galleryItems: StateFlow<List<GalleryItemPhoto>> = _galleryItems.asStateFlow()
 
     fun loadGallery() {
         viewModelScope.launch {
