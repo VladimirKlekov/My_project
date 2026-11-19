@@ -20,7 +20,7 @@
         android:shadowRadius="2"
         android:text="@string/usb_connection"
         android:textColor="@color/white"
-        android:textSize="26sp"
+        android:textSize="@dimen/size_26sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -55,11 +55,12 @@
         app:layout_constraintTop_toBottomOf="@+id/spaceTitle" />
 
     <LinearLayout
+        android:id="@+id/batteryLinearLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="24dp"
+        android:padding="@dimen/is_24dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/titleChargingPhoneUsbTextView">
@@ -70,13 +71,14 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:text="@string/check"
-            android:textSize="18sp"
+            android:textSize="@dimen/size_18sp"
             android:textStyle="bold" />
+
         <ProgressBar
             android:id="@+id/progressBarBattery"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="24dp"
+            android:layout_height="@dimen/is_24dp"
             android:max="100"
             android:progress="0" />
 
@@ -84,8 +86,58 @@
             android:id="@+id/percentageTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textSize="16sp"
+            android:layout_marginTop="@dimen/is_8dp"
+            android:textSize="@dimen/size_16sp"
+            tools:ignore="TextContrastCheck"
+            tools:text="0%" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/titleUsbConnectTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/is_4dp"
+        android:background="@drawable/frame_for_text_view"
+        android:gravity="center_horizontal"
+        android:padding="@dimen/is_4dp"
+        android:shadowColor="@color/black"
+        android:shadowDx="5"
+        android:shadowDy="5"
+        android:shadowRadius="2"
+        android:text="@string/usb_connection"
+        android:textColor="@color/white"
+        android:textSize="@dimen/size_16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/batteryLinearLayout" />
+
+    <LinearLayout
+        android:id="@+id/usbConnectLinearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/is_24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/titleUsbConnectTextView">
+
+        <TextView
+            android:id="@+id/usbConnectMessageTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/check"
+            android:textSize="@dimen/size_18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/usbConnectStateTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/is_8dp"
+            android:textSize="@dimen/size_16sp"
             tools:ignore="TextContrastCheck"
             tools:text="0%" />
     </LinearLayout>
