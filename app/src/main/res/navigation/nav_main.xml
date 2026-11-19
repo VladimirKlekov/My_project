@@ -201,5 +201,9 @@
         android:id="@+id/downloadFileFragment"
         android:name="ru.vk.myproject.ui.contentsprovider.file.DownloadFileFragment"
         android:label="fragment_download_file"
-        tools:layout="@layout/fragment_download_file" />
+        tools:layout="@layout/fragment_download_file" >
+        <action
+            android:id="@+id/action_downloadFileFragment_to_contentProviderMenuFragment"
+            app:destination="@id/contentProviderMenuFragment" />
+    </fragment>
 </navigation>

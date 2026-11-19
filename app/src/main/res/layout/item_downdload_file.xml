@@ -41,7 +41,7 @@
         <ImageView
             android:id="@+id/avatarImageView"
             android:layout_width="@dimen/is_48dp"
-            android:layout_height="48dp"
+            android:layout_height="@dimen/is_48dp"
             android:padding="@dimen/is_2dp"
             android:contentDescription="@string/avatar"
             android:layout_marginTop="@dimen/is_4dp"

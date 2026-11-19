@@ -11,7 +11,7 @@ import ru.vk.myproject.R
 import ru.vk.myproject.databinding.ItemDowndloadFileBinding
 import ru.vk.myproject.dto.DownloadItem
 
-class DownloadFileAdapter(private val onFileClick: (Long) -> Unit) :
+class DownloadFileAdapter(private val onFileClick: (DownloadItem) -> Unit) :
     ListAdapter<DownloadItem, DownloadViewHolder>(DownloadFileDiffCallback()) {
 
     override fun onCreateViewHolder(
@@ -41,7 +41,7 @@ class DownloadFileAdapter(private val onFileClick: (Long) -> Unit) :
 
 class DownloadViewHolder(
     private val binding: ItemDowndloadFileBinding,
-    private val onFileClick: (Long) -> Unit
+    private val onFileClick: (DownloadItem) -> Unit
 ) : RecyclerView.ViewHolder(binding.root) {
     fun bind(item: DownloadItem) {
         binding.apply {
@@ -55,7 +55,7 @@ class DownloadViewHolder(
             }
             mimeTypeTextView.text = item.mimeType
             root.setOnClickListener {
-                onFileClick(item.id)
+                onFileClick(item)
             }
         }
 
