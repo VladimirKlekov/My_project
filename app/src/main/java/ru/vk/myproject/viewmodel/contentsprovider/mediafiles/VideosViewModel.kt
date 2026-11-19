@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.vk.myproject.dto.groupVideosByDate
-import ru.vk.myproject.interfeses.mediafiles.GalleryItemVideo
+import ru.vk.myproject.interfeses.contentsprovider.mediafiles.GalleryItemVideo
 import ru.vk.myproject.repository.contentsprovider.mediafiles.VideosRepositoryImpl
 import javax.inject.Inject
 

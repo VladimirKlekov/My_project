@@ -1,7 +1,7 @@
 package ru.vk.myproject.dto
 
 import android.net.Uri
-import ru.vk.myproject.interfeses.mediafiles.GalleryItemPhoto
+import ru.vk.myproject.interfeses.contentsprovider.mediafiles.GalleryItemPhoto
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

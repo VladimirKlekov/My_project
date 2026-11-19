@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import ru.vk.myproject.databinding.ItemGalleryDateHeaderBinding
 import ru.vk.myproject.databinding.ItemVideoBinding
-import ru.vk.myproject.interfeses.mediafiles.GalleryItemVideo
+import ru.vk.myproject.interfeses.contentsprovider.mediafiles.GalleryItemVideo
 
 class VideoAdapter(
     private val onVideoClick: (GalleryItemVideo.VideoItem) -> Unit

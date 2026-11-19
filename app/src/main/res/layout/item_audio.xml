@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/data_list_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/is_4dp"
+    android:layout_marginEnd="@dimen/is_14dp"
+    app:cardCornerRadius="@dimen/is_16dp"
+    app:cardElevation="@dimen/is_8dp"
+    app:strokeColor="@color/white"
+    app:strokeWidth="@dimen/is_2dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/basic"
+        android:paddingStart="@dimen/is_8dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="16dp">
+
+
+        <TextView
+            android:id="@+id/nameAudioTextView"
+            android:layout_width="@dimen/is_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_12dp"
+            android:layout_marginEnd="@dimen/is_8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="@color/gold_one"
+            android:textSize="@dimen/size_16sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/durationTextView"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Название трека"
+            tools:ignore="VisualLintSystemUi" />
+
+        <TextView
+            android:id="@+id/durationTextView"
+            android:layout_width="@dimen/is_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_12dp"
+            android:text=""
+            android:textSize="@dimen/size_14sp"
+            android:textColor="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/nameAudioTextView"
+            tools:text="03:45" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

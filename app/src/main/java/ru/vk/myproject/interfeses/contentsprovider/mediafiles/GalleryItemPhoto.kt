@@ -1,4 +1,4 @@
-package ru.vk.myproject.interfeses.mediafiles
+package ru.vk.myproject.interfeses.contentsprovider.mediafiles
 
 import android.net.Uri
 

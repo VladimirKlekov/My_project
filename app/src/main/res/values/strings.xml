@@ -48,4 +48,6 @@
     <string name="set_alarm">Set an alarm</string>
     <string name="сancel_alarm">Cancel the alarm</string>
     <string name="watching_video">Watching a video</string>
+    <string name="play_or_pause">Play or Pause</string>
+    <string name="list_files">List of files</string>
 </resources>

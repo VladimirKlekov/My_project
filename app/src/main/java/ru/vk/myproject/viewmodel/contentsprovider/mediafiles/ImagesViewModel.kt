@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.vk.myproject.dto.groupPhotosByDate
-import ru.vk.myproject.interfeses.mediafiles.GalleryItemPhoto
+import ru.vk.myproject.interfeses.contentsprovider.mediafiles.GalleryItemPhoto
 import ru.vk.myproject.repository.contentsprovider.mediafiles.ImagesRepositoryImpl
 import javax.inject.Inject
 

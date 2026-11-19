@@ -6,7 +6,7 @@ import android.provider.MediaStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import ru.vk.myproject.dto.RawPhoto
-import ru.vk.myproject.interfeses.mediafiles.ImagesRepository
+import ru.vk.myproject.interfeses.contentsprovider.mediafiles.ImagesRepository
 import javax.inject.Singleton
 
 @Singleton

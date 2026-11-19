@@ -61,6 +61,9 @@
         <action
             android:id="@+id/action_contentProviderMenuFragment_to_alarmFragment"
             app:destination="@id/alarmFragment" />
+        <action
+            android:id="@+id/action_contentProviderMenuFragment_to_downloadFileFragment"
+            app:destination="@id/downloadFileFragment" />
     </fragment>
     <fragment
         android:id="@+id/contactFragment"
@@ -112,6 +115,9 @@
         <action
             android:id="@+id/action_mediaFilesFragment_to_videosFragment"
             app:destination="@id/videosFragment" />
+        <action
+            android:id="@+id/action_mediaFilesFragment_to_audioFragment"
+            app:destination="@id/audioFragment" />
     </fragment>
     <fragment
         android:id="@+id/imagesFragment"
@@ -182,4 +188,18 @@
             android:name="contentUri"
             app:argType="android.net.Uri" />
     </fragment>
+    <fragment
+        android:id="@+id/audioFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.mediafiles.AudioFragment"
+        android:label="fragment_audio"
+        tools:layout="@layout/fragment_audio" >
+        <action
+            android:id="@+id/action_audioFragment_to_mediaFilesFragment"
+            app:destination="@id/mediaFilesFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/downloadFileFragment"
+        android:name="ru.vk.myproject.ui.contentsprovider.file.DownloadFileFragment"
+        android:label="fragment_download_file"
+        tools:layout="@layout/fragment_download_file" />
 </navigation>

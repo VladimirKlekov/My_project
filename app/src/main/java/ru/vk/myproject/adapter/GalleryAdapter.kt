@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import ru.vk.myproject.databinding.ItemGalleryDateHeaderBinding
 import ru.vk.myproject.databinding.ItemGalleryPhotoBinding
-import ru.vk.myproject.interfeses.mediafiles.GalleryItemPhoto
+import ru.vk.myproject.interfeses.contentsprovider.mediafiles.GalleryItemPhoto
 
 
 class GalleryAdapter(

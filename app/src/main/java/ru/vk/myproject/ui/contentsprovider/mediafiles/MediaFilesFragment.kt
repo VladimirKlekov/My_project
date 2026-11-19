@@ -16,11 +16,6 @@ class MediaFilesFragment : Fragment() {
     private var _binding: FragmentMediaFilesBinding? =null
     private val binding get() = _binding!!
 
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -39,6 +34,9 @@ class MediaFilesFragment : Fragment() {
 
         binding.videoButton.setOnClickListener {
             findNavController().navigate(R.id.action_mediaFilesFragment_to_videosFragment)
+        }
+        binding.audioButton.setOnClickListener {
+            findNavController().navigate(R.id.action_mediaFilesFragment_to_audioFragment)
         }
 
         binding.exitButton.setOnClickListener {

@@ -3,7 +3,7 @@
 package ru.vk.myproject.dto
 
 import android.net.Uri
-import ru.vk.myproject.interfeses.mediafiles.GalleryItemVideo
+import ru.vk.myproject.interfeses.contentsprovider.mediafiles.GalleryItemVideo
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

@@ -5,7 +5,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.MediaStore
 import ru.vk.myproject.dto.RawVideo
-import ru.vk.myproject.interfeses.mediafiles.VideosRepository
+import ru.vk.myproject.interfeses.contentsprovider.mediafiles.VideosRepository
 import javax.inject.Singleton
 
 @Singleton

@@ -44,6 +44,9 @@ class ContentProviderMenuFragment : Fragment() {
         binding.alarmClockButton.setOnClickListener {
             findNavController().navigate(R.id.action_contentProviderMenuFragment_to_alarmFragment)
         }
+        binding.fileProviderButton.setOnClickListener {
+            findNavController().navigate(R.id.action_contentProviderMenuFragment_to_downloadFileFragment)
+        }
     }
 
     override fun onDestroy() {
