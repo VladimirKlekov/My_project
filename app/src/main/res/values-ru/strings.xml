@@ -51,4 +51,8 @@
     <string name="watching_video">Просмотр видео</string>
     <string name="play_or_pause">Play or Pause</string>
     <string name="list_files">Список файлов</string>
+    <string name="broadcast_receive">BroadcastReceive</string>
+    <string name="usb_connection">USB подключение</string>
+    <string name="charging_phone_usb">Зарядка телфона по USB</string>
+    <string name="check">Проверка</string>
 </resources>

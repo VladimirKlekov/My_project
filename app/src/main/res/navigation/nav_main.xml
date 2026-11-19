@@ -16,6 +16,9 @@
         <action
             android:id="@+id/action_mainFragment_to_contentProviderMenuFragment"
             app:destination="@id/contentProviderMenuFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_broadcastReceiveFragment"
+            app:destination="@id/broadcastReceiveFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
@@ -205,5 +208,26 @@
         <action
             android:id="@+id/action_downloadFileFragment_to_contentProviderMenuFragment"
             app:destination="@id/contentProviderMenuFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/broadcastReceiveFragment"
+        android:name="ru.vk.myproject.ui.broadcastreceive.BroadcastReceiveFragment"
+        android:label="fragment_broadcast_receive"
+        tools:layout="@layout/fragment_broadcast_receive" >
+        <action
+            android:id="@+id/action_broadcastReceiveFragment_to_mainFragment"
+            app:destination="@id/mainFragment" />
+        <action
+            android:id="@+id/action_broadcastReceiveFragment_to_BRUsbFragment"
+            app:destination="@id/BRUsbFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/BRUsbFragment"
+        android:name="ru.vk.myproject.ui.broadcastreceive.usb.BRUsbFragment"
+        android:label="fragment_b_r_usb"
+        tools:layout="@layout/fragment_b_r_usb" >
+        <action
+            android:id="@+id/action_BRUsbFragment_to_broadcastReceiveFragment"
+            app:destination="@id/broadcastReceiveFragment" />
     </fragment>
 </navigation>

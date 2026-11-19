@@ -50,4 +50,10 @@
     <string name="watching_video">Watching a video</string>
     <string name="play_or_pause">Play or Pause</string>
     <string name="list_files">List of files</string>
+    <string name="broadcast_receive">BroadcastReceive</string>
+    <string name="usb_connection">Usb connection</string>
+    <string name="charging_phone_usb">Charging phone from USB</string>
+    <string name="check">Check</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

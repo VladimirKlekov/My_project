@@ -7,6 +7,11 @@
         android:title="@string/contents_provider"/>
 
     <item
+        android:id="@+id/broadcastReceiveItemMenu"
+        android:icon="@drawable/ic_broadcast_receive_24"
+        android:title="@string/broadcast_receive"/>
+
+    <item
         android:id="@+id/settingsItemMenu"
         android:icon="@drawable/ic_setting_24"
         android:title="@string/settings"/>

@@ -71,6 +71,12 @@ class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener
                 return true
             }
 
+            R.id.broadcastReceiveItemMenu -> {
+                findNavController().navigate(R.id.action_mainFragment_to_broadcastReceiveFragment)
+                drawerLayout.closeDrawer(GravityCompat.START)
+                return true
+            }
+
             R.id.settingsItemMenu -> {
                 findNavController().navigate(R.id.action_mainFragment_to_settingsFragment)
                 drawerLayout.closeDrawer(GravityCompat.START)

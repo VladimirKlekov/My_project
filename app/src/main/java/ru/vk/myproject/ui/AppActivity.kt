@@ -79,6 +79,8 @@ class AppActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
+                R.id.BRUsbFragment,
+                R.id.broadcastReceiveFragment,
                 R.id.downloadFileFragment,
                 R.id.audioFragment,
                 R.id.videoFragment,
