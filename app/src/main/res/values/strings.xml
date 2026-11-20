@@ -54,6 +54,9 @@
     <string name="usb_connection">Usb connection</string>
     <string name="charging_phone_usb">Charging phone from USB</string>
     <string name="check">Check</string>
+    <string name="life_cycle">Life Cycle</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
 </resources>

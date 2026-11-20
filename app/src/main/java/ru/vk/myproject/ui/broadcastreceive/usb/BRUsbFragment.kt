@@ -38,11 +38,11 @@ class BRUsbFragment : Fragment() {
     private fun updateUiConnectUsb(state: UsbConnectionState) {
         if (state.isConnected) {
             binding.usbConnectStateTextView.text = "Подключено"
-            val messageIsConnected: String = "Устройство: ${state.deviceName ?: "Неизвестное USB"}"
+            val messageIsConnected= "Устройство: ${state.deviceName ?: "Неизвестное USB"}"
             binding.usbConnectMessageTextView.text = messageIsConnected
         } else {
             binding.usbConnectStateTextView.text = "Отключено"
-            val messageIsNotConnected: String = "Подключите устройство по USB"
+            val messageIsNotConnected= "Подключите устройство по USB"
             binding.usbConnectMessageTextView.text = messageIsNotConnected
         }
 
@@ -50,7 +50,7 @@ class BRUsbFragment : Fragment() {
 
     private fun updateUI(state: BatteryState) {
         binding.progressBarBattery?.progress = state.percentage
-        val batteryPct: String = "${state.percentage}%"
+        val batteryPct= "${state.percentage}%"
         binding.percentageTextView.text = batteryPct
 
         binding.statusTextView?.text = when {

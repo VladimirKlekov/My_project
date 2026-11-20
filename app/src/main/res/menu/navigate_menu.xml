@@ -4,17 +4,22 @@
     <item
         android:id="@+id/contentProviderItemMenu"
         android:icon="@drawable/content_provider_24"
-        android:title="@string/contents_provider"/>
+        android:title="@string/contents_provider" />
 
     <item
         android:id="@+id/broadcastReceiveItemMenu"
         android:icon="@drawable/ic_broadcast_receive_24"
-        android:title="@string/broadcast_receive"/>
+        android:title="@string/broadcast_receive" />
+
+    <item
+        android:id="@+id/lifeCycleItemMenu"
+        android:icon="@drawable/ic_life_cycle_24"
+        android:title="@string/life_cycle" />
 
     <item
         android:id="@+id/settingsItemMenu"
         android:icon="@drawable/ic_setting_24"
-        android:title="@string/settings"/>
+        android:title="@string/settings" />
 
 
 </menu>

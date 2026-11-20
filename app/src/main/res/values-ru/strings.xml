@@ -55,4 +55,5 @@
     <string name="usb_connection">USB подключение</string>
     <string name="charging_phone_usb">Зарядка телфона по USB</string>
     <string name="check">Проверка</string>
+    <string name="life_cycle">Жизненный цикл</string>
 </resources>

@@ -1,5 +1,6 @@
 package ru.vk.myproject.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.MenuItem
@@ -22,9 +23,6 @@ class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var navigationView: NavigationView
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -77,12 +75,18 @@ class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener
                 return true
             }
 
+            R.id.lifeCycleItemMenu -> {
+                val intent = Intent(requireContext(), LifeCycleActivity::class.java)
+                startActivity(intent)
+                drawerLayout.closeDrawer(GravityCompat.START)
+                return true
+            }
+
             R.id.settingsItemMenu -> {
                 findNavController().navigate(R.id.action_mainFragment_to_settingsFragment)
                 drawerLayout.closeDrawer(GravityCompat.START)
                 return true
             }
-
 
             else -> return false
         }
