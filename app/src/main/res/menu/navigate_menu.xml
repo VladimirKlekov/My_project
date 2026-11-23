@@ -12,6 +12,15 @@
         android:title="@string/broadcast_receive" />
 
     <item
+        android:id="@+id/coroutinesItemMenu"
+        android:title="@string/coroutines" />
+
+    <item
+        android:id="@+id/mapItemMenu"
+        android:icon="@drawable/ic_map_24"
+        android:title="@string/map" />
+
+    <item
         android:id="@+id/lifeCycleItemMenu"
         android:icon="@drawable/ic_life_cycle_24"
         android:title="@string/life_cycle" />

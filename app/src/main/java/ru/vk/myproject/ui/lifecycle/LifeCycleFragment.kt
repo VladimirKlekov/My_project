@@ -1,4 +1,4 @@
-package ru.vk.myproject.ui
+package ru.vk.myproject.ui.lifecycle
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment

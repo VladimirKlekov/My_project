@@ -9,7 +9,7 @@
     android:name="androidx.navigation.fragment.NavHostFragment"
     app:defaultNavHost="true"
     app:navGraph="@navigation/nav_lca"
-    tools:context=".ui.LifeCycleActivity">
+    tools:context=".ui.lifecycle.LifeCycleActivity">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_lca_fragment"

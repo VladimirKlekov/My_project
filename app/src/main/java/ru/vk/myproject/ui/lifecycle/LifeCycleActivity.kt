@@ -1,9 +1,10 @@
-package ru.vk.myproject.ui
+package ru.vk.myproject.ui.lifecycle
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import ru.vk.myproject.databinding.ActivityLifeCycleBinding
+import ru.vk.myproject.ui.AppActivity
 import kotlin.time.measureTime
 
 class LifeCycleActivity : AppCompatActivity() {

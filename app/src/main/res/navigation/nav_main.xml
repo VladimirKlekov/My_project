@@ -19,6 +19,12 @@
         <action
             android:id="@+id/action_mainFragment_to_broadcastReceiveFragment"
             app:destination="@id/broadcastReceiveFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_mapsFragment"
+            app:destination="@id/mapsFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_coroutinesFragment"
+            app:destination="@id/coroutinesFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
@@ -229,5 +235,47 @@
         <action
             android:id="@+id/action_BRUsbFragment_to_broadcastReceiveFragment"
             app:destination="@id/broadcastReceiveFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/mapsFragment"
+        android:name="ru.vk.myproject.ui.maps.MapsFragment"
+        android:label="fragment_maps"
+        tools:layout="@layout/fragment_maps" >
+        <action
+            android:id="@+id/action_mapsFragment_to_mainFragment"
+            app:destination="@id/mainFragment" />
+        <action
+            android:id="@+id/action_mapsFragment_to_openFreeMapFragment"
+            app:destination="@id/openFreeMapFragment" />
+        <action
+            android:id="@+id/action_mapsFragment_to_compassFragment"
+            app:destination="@id/compassFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/openFreeMapFragment"
+        android:name="ru.vk.myproject.ui.maps.OpenFreeMapFragment"
+        android:label="fragment_open_free_map"
+        tools:layout="@layout/fragment_open_free_map" >
+        <action
+            android:id="@+id/action_openFreeMapFragment_to_mapsFragment"
+            app:destination="@id/mapsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/compassFragment"
+        android:name="ru.vk.myproject.ui.maps.CompassFragment"
+        android:label="fragment_compass"
+        tools:layout="@layout/fragment_compass" >
+        <action
+            android:id="@+id/action_compassFragment_to_mapsFragment"
+            app:destination="@id/mapsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/coroutinesFragment"
+        android:name="ru.vk.myproject.ui.coroutines.CoroutinesFragment"
+        android:label="fragment_coroutines"
+        tools:layout="@layout/fragment_coroutines" >
+        <action
+            android:id="@+id/action_coroutinesFragment_to_mainFragment"
+            app:destination="@id/mainFragment" />
     </fragment>
 </navigation>

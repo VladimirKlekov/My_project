@@ -14,6 +14,7 @@ import com.google.android.material.navigation.NavigationView
 import dagger.hilt.android.AndroidEntryPoint
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentMainBinding
+import ru.vk.myproject.ui.lifecycle.LifeCycleActivity
 
 @AndroidEntryPoint
 class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener {
@@ -74,10 +75,21 @@ class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener
                 drawerLayout.closeDrawer(GravityCompat.START)
                 return true
             }
+            R.id.coroutinesItemMenu -> {
+                findNavController().navigate(R.id.action_mainFragment_to_coroutinesFragment)
+                drawerLayout.closeDrawer(GravityCompat.START)
+                return true
+            }
 
             R.id.lifeCycleItemMenu -> {
                 val intent = Intent(requireContext(), LifeCycleActivity::class.java)
                 startActivity(intent)
+                drawerLayout.closeDrawer(GravityCompat.START)
+                return true
+            }
+
+            R.id.mapItemMenu -> {
+                findNavController().navigate(R.id.action_mainFragment_to_mapsFragment)
                 drawerLayout.closeDrawer(GravityCompat.START)
                 return true
             }

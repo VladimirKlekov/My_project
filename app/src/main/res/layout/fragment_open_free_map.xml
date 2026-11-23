@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.maps.OpenFreeMapFragment">
+
+    <TextView
+        android:id="@+id/titleTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/is_4dp"
+        android:background="@drawable/main_fon"
+        android:gravity="center"
+        android:padding="@dimen/is_8dp"
+        android:shadowColor="@color/black"
+        android:shadowDx="5"
+        android:shadowDy="5"
+        android:shadowRadius="2"
+        android:text="@string/map"
+        android:textColor="@color/white"
+        android:textSize="26sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Space
+        android:id="@+id/spaceTitle"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/is_16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleTextView" />
+
+
+
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/is_0dp"
+        android:layout_margin="@dimen/is_4dp"
+        android:background="@drawable/frame_for_button"
+        app:layout_constraintBottom_toTopOf="@+id/mapSearchLinearLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/spaceTitle" />
+
+    <LinearLayout
+        android:id="@+id/mapSearchLinearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/frame_for_text_view"
+        app:layout_constraintBottom_toTopOf="@id/exitButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mapView">
+
+        <EditText
+            android:id="@+id/mapSearchEditText"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/is_48dp"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:layout_marginEnd="@dimen/is_8dp"
+            android:autofillHints=""
+            android:background="@drawable/frame_for_search_view"
+            android:drawableStart="@drawable/ic_search_24"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/gray"
+            android:hint="@string/search"
+            android:inputType="text"
+            android:padding="@dimen/is_4dp"
+            android:text=""
+            android:textColor="#A1887F"
+            android:textSize="@dimen/size_16sp"
+            android:textStyle="bold"
+            tools:ignore="LabelFor,VisualLintTextFieldSize,TextContrastCheck" />
+
+        <Button
+            android:id="@+id/searchButton"
+            style="@style/AppTheme.Button"
+            android:layout_width="@dimen/is_100dp"
+            android:layout_height="wrap_content"
+            android:text="@string/exit"
+            android:layout_gravity="center_horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </LinearLayout>
+
+
+    <Button
+        android:id="@+id/exitButton"
+        style="@style/AppTheme.Button"
+        android:layout_width="@dimen/is_100dp"
+        android:layout_height="wrap_content"
+        android:text="@string/exit"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

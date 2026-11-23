@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/lifeCycleFragment"
-        android:name="ru.vk.myproject.ui.LifeCycleFragment"
+        android:name="ru.vk.myproject.ui.lifecycle.LifeCycleFragment"
         android:label="fragment_life_cycle"
         tools:layout="@layout/fragment_life_cycle" />
 </navigation>

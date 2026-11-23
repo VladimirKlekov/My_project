@@ -52,8 +52,12 @@ class AppActivity : AppCompatActivity() {
             Manifest.permission.USE_EXACT_ALARM,
             Manifest.permission.VIBRATE,
             Manifest.permission.POST_NOTIFICATIONS,
+            Manifest.permission.INTERNET,
+            Manifest.permission.ACCESS_NETWORK_STATE,
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
 
-            ) { isAllGranted, deniedList ->
+        ) { isAllGranted, deniedList ->
             if (isAllGranted) {
                 // Все разрешения получены
             } else {
@@ -79,6 +83,9 @@ class AppActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
+                R.id.compassFragment,
+                R.id.openFreeMapFragment,
+                R.id.mapsFragment,
                 R.id.BRUsbFragment,
                 R.id.broadcastReceiveFragment,
                 R.id.downloadFileFragment,
