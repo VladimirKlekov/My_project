@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.server.ServerFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+        <TextView
+            android:id="@+id/titleTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/is_4dp"
+            android:background="@drawable/main_fon"
+            android:gravity="center"
+            android:padding="@dimen/is_8dp"
+            android:shadowColor="@color/black"
+            android:shadowDx="5"
+            android:shadowDy="5"
+            android:shadowRadius="2"
+            android:text="@string/server"
+            android:textColor="@color/white"
+            android:textSize="26sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Space
+            android:id="@+id/spaceTitle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/is_16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/titleTextView" />
+
+        <LinearLayout
+            android:id="@+id/idAddressLinearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/is_4dp"
+            android:background="@drawable/frame_for_search_view"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/spaceTitle">
+
+            <TextView
+                android:id="@+id/titleIpAddressTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/is_4dp"
+                android:padding="@dimen/is_4dp"
+                android:shadowColor="@color/gold_one"
+                android:shadowDx="5"
+                android:shadowDy="5"
+                android:shadowRadius="2"
+                android:text="@string/ip_address"
+                android:textColor="@color/black"
+                android:textSize="@dimen/size_22sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/spaceTitle" />
+
+            <TextView
+                android:id="@+id/ipAddressTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/is_4dp"
+                android:padding="@dimen/is_4dp"
+                android:shadowColor="@color/gold_one"
+                android:shadowDx="5"
+                android:shadowDy="5"
+                android:shadowRadius="2"
+                android:textColor="@color/black"
+                android:textSize="@dimen/size_22sp"
+                android:textStyle="bold"
+                tools:text="124.10.10.10" />
+
+
+            <ImageView
+                android:id="@+id/serverImageView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/is_4dp"
+                android:background="@drawable/frame_for_background_button"
+                android:contentDescription="@string/server"
+                android:padding="@dimen/is_16dp"
+                android:src="@drawable/ic_server_24" />
+
+            <TextView
+                android:id="@+id/serverEnableTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/is_4dp"
+                android:padding="@dimen/is_4dp"
+                android:shadowColor="@color/gold_one"
+                android:shadowDx="5"
+                android:shadowDy="5"
+                android:shadowRadius="2"
+                android:textColor="@color/black"
+                android:textSize="@dimen/size_22sp"
+                android:textStyle="bold"
+                tools:text="Сервер запущен" />
+
+            <Button
+                android:id="@+id/startServerButton"
+                style="@style/AppTheme.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/start_server" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/sinInServerLinearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/is_4dp"
+            android:background="@drawable/frame_for_text_view"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/idAddressLinearLayout">
+
+            <TextView
+                android:id="@+id/singInTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/is_10dp"
+                android:text="@string/log_in_server"
+                android:textColor="@color/gold_one"
+                android:textSize="@dimen/size_22sp" />
+
+            <EditText
+                android:id="@+id/loginTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/is_8dp"
+                android:autofillHints="emailAddress"
+                android:background="@drawable/frame_for_background_button"
+                android:ems="10"
+                android:hint="@string/login"
+                android:inputType="textEmailAddress"
+                android:minHeight="48dp"
+                android:padding="@dimen/is_8dp"
+                android:textColorHint="#757575"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/titleTextView"
+                tools:ignore="VisualLintTextFieldSize" />
+
+            <EditText
+                android:id="@+id/passwordTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/is_8dp"
+                android:autofillHints="text"
+                android:background="@drawable/frame_for_background_button"
+                android:ems="10"
+                android:hint="@string/password"
+                android:inputType="textEmailAddress"
+                android:minHeight="@dimen/is_48dp"
+                android:padding="@dimen/is_8dp"
+                android:textColorHint="#757575"
+                tools:ignore="TextFields,VisualLintTextFieldSize" />
+
+            <TextView
+                android:id="@+id/hintTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/is_4dp"
+                android:layout_marginTop="@dimen/is_10dp"
+                android:text="@string/hint_server"
+                android:textColor="@color/gold_one"
+                android:textSize="@dimen/size_12sp" />
+
+            <Button
+                android:id="@+id/sinInButton"
+                style="@style/AppTheme.Button"
+                android:layout_width="@dimen/is_100dp"
+                android:layout_height="wrap_content"
+                android:text="@string/enter"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/responseServerLinearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/is_4dp"
+            android:background="@drawable/frame_for_text_view"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toTopOf="@id/exitButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/sinInServerLinearLayout">
+
+            <TextView
+                android:id="@+id/responseServerTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/is_10dp"
+                android:text="@string/response_server"
+                android:textColor="@color/gold_one"
+                android:textSize="@dimen/size_22sp" />
+
+            <TextView
+                android:id="@+id/userTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/is_10dp"
+                android:text="@string/log_in_server"
+                android:textColor="@color/gold_one"
+                android:textSize="@dimen/size_16sp" />
+
+            <TextView
+                android:id="@+id/tokenTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/is_10dp"
+                android:text="@string/log_in_server"
+                android:textColor="@color/gold_one"
+                android:textSize="@dimen/size_16sp" />
+
+        </LinearLayout>
+
+
+        <Button
+            android:id="@+id/exitButton"
+            style="@style/AppTheme.Button"
+            android:layout_width="@dimen/is_100dp"
+            android:layout_height="wrap_content"
+            android:text="@string/exit"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

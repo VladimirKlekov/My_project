@@ -57,11 +57,17 @@
     <string name="check">Проверка</string>
     <string name="life_cycle">Жизненный цикл</string>
     <string name="map">Карты</string>
-    <string name="google_map">Гугл карта</string>
-    <string name="yandex_map">Яндекс карта</string>
-    <string name="open_sret_map">Открытая карта</string>
     <string name="open_free_map">Open Free Map</string>
     <string name="compass">Компас</string>
     <string name="azimuth">Азимут</string>
     <string name="coroutines">Корутины</string>
+    <string name="server">Server</string>
+    <string name="ip_address">Ip address</string>
+    <string name="start_server">Запустить сервер</string>
+    <string name="log_in_server">Вход на сервер</string>
+    <string name="login">Логин</string>
+    <string name="password">Пароль</string>
+    <string name="enter">Войти</string>
+    <string name="hint_server">Можно ввести любой логин и пароль</string>
+    <string name="response_server">Ответ от сервера</string>
 </resources>

@@ -83,6 +83,7 @@ class AppActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
+                R.id.coroutinesFragment,
                 R.id.compassFragment,
                 R.id.openFreeMapFragment,
                 R.id.mapsFragment,

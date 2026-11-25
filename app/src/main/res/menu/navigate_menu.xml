@@ -13,7 +13,13 @@
 
     <item
         android:id="@+id/coroutinesItemMenu"
+        android:icon="@drawable/ic_coroutines_24"
         android:title="@string/coroutines" />
+
+    <item
+        android:id="@+id/serverItemMenu"
+        android:icon="@drawable/ic_server_24"
+        android:title="@string/server" />
 
     <item
         android:id="@+id/mapItemMenu"
