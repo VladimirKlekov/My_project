@@ -7,17 +7,25 @@ import io.ktor.server.cio.*
 import io.ktor.server.engine.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import io.ktor.http.ContentType
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.request.receive
 import io.ktor.server.application.install
-import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.gson.gson
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.forEach
+import ru.vk.myproject.dao.UserDaoKtor
 import ru.vk.myproject.dto.Test
+import ru.vk.myproject.dto.TokenKtor
+import ru.vk.myproject.dto.UserKtor
+import ru.vk.myproject.entity.UserEntityKtor
+import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class LocalKtorServer(private val port: Int = 8080) {
+@Singleton
+class LocalKtorServer @Inject constructor(private val userDaoKtor: UserDaoKtor) {
     private var server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>? = null
-
+    private val port: Int = 8080
     @Volatile
     var isRunning: Boolean = false
         private set
@@ -41,14 +49,23 @@ class LocalKtorServer(private val port: Int = 8080) {
                 routing {
                     post("/test") {
                         val requestData = call.receive<Test>()
-                        call.respond(Test("ответ"))
+                        call.respond(Test("Сервер запущен на порту $port"))
                     }
-                    get("/status") {
-                        call.respondText("OK")
+                    post("/users/add"){
+                        val receiveUser = call.receive<UserKtor>()
+                        val tokenSr = UUID.randomUUID().toString()
+                        val newUser = UserEntityKtor(
+                            id= receiveUser.id,
+                            login = receiveUser.login,
+                            password = receiveUser.password,
+                            token = tokenSr
+                        )
+
+                        userDaoKtor.insertUser(newUser)
+
+                       call.respond(TokenKtor(tokenSr))
                     }
-                    get("/test") {
-                        call.respondText("OK")
-                    }
+
                 }
             }.start(wait = false)
         } catch (e: Exception) {

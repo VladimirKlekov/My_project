@@ -70,4 +70,5 @@
     <string name="enter">Войти</string>
     <string name="hint_server">Можно ввести любой логин и пароль</string>
     <string name="response_server">Ответ от сервера</string>
+    <string name="user_registration">Регистрация пользователя</string>
 </resources>

@@ -2,9 +2,14 @@ package ru.vk.myproject.storage
 
 import android.content.Context
 import androidx.core.content.edit
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class TokenStorage (context: Context) {
-    private val prefs = context.getSharedPreferences("auth_prefs", Context.MODE_PRIVATE)
+@Singleton
+class TokenStorage @Inject constructor(
+    @ApplicationContext context: Context) {
+    private val prefs = context.getSharedPreferences("token_ktor_prefs", Context.MODE_PRIVATE)
 
     fun saveAccessToken(token: String) {
         prefs.edit { putString("access_token", token) }

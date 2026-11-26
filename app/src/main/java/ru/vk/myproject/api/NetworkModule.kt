@@ -27,6 +27,9 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRepository(apiClient: ApiClient): ServerRepositoryImpl =
-        ServerRepositoryImpl(apiClient)
+    fun provideRepository(
+        apiClient: ApiClient,
+        @ApplicationContext context: Context
+    ): ServerRepositoryImpl =
+        ServerRepositoryImpl(apiClient, context)
 }

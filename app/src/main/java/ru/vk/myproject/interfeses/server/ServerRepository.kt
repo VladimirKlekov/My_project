@@ -7,7 +7,7 @@ import ru.vk.myproject.dto.UserKtor
 
 interface ServerRepository {
 
-    suspend fun getTest(): Result<Test>
+    suspend fun getTest(): String
     fun getAllUsers(): Flow<List<UserKtor>>
     suspend fun insertUser(userKtor: UserKtor)
     suspend fun updateUser(userKtor: UserKtor)

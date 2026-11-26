@@ -1,21 +1,10 @@
 package ru.vk.myproject.api
 
-import okhttp3.Interceptor
-import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
-import java.util.concurrent.TimeUnit
-import android.content.Context
-import android.net.ConnectivityManager
-import okhttp3.Response
 import retrofit2.http.Body
-import retrofit2.http.GET
 import retrofit2.http.POST
-import retrofit2.http.Path
 import ru.vk.myproject.dto.Test
-import java.net.Inet4Address
-
+import ru.vk.myproject.dto.TokenKtor
+import ru.vk.myproject.dto.UserKtor
 
 
 interface KtorApiService {
@@ -28,7 +17,7 @@ interface KtorApiService {
 //    @GET("users/{id}")
 //    suspend fun getUserById(@Path("id") id: Int): UserDto
 //
-//    @POST("users")
-//    suspend fun createUser(@Body body: CreateUserRequest): UserDto
+    @POST("/users/add")
+    suspend fun insertUser(@Body body: UserKtor): TokenKtor
 }
 
