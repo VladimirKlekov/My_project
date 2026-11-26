@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/data_list_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/is_4dp"
+    android:layout_marginEnd="@dimen/is_14dp"
+    app:cardCornerRadius="@dimen/is_16dp"
+    app:cardElevation="@dimen/is_8dp"
+    app:strokeColor="@color/gold_one"
+    app:strokeWidth="@dimen/is_2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/frame_for_text_view"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/is_8dp"
+        android:paddingTop="@dimen/is_16dp"
+        android:paddingEnd="@dimen/is_8dp"
+        android:paddingBottom="@dimen/is_16dp">
+
+        <TextView
+            android:id="@+id/titleIdTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:gravity="start"
+            android:text="@string/id"
+            android:textColor="@color/gold_one"
+            android:textSize="@dimen/size_12sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintSystemUi"
+            tools:text="id" />
+
+        <TextView
+            android:id="@+id/idTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:gravity="start"
+            android:text=""
+            android:textColor="@color/white"
+            android:textSize="@dimen/size_12sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintSystemUi"
+            tools:text="1" />
+
+        <TextView
+            android:id="@+id/titleLoginTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:gravity="start"
+            android:text="@string/login"
+            android:textColor="@color/gold_one"
+            android:textSize="@dimen/size_12sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintSystemUi" />
+
+        <TextView
+            android:id="@+id/loginTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:gravity="start"
+            android:text=""
+            android:textColor="@color/white"
+            android:textSize="@dimen/size_12sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintSystemUi"
+            tools:text="gjjdj@dndn.ru" />
+
+        <TextView
+            android:id="@+id/titlePasswordTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:gravity="start"
+            android:text="@string/password"
+            android:textColor="@color/gold_one"
+            android:textSize="@dimen/size_12sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintSystemUi" />
+
+        <TextView
+            android:id="@+id/passwordTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:gravity="start"
+            android:text=""
+            android:textColor="@color/white"
+            android:textSize="@dimen/size_12sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintSystemUi"
+            tools:text="f4fd55d5s5" />
+
+        <TextView
+            android:id="@+id/titleTokenTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:gravity="start"
+            android:text="@string/token_shared_preferences"
+            android:textColor="@color/gold_one"
+            android:textSize="@dimen/size_12sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintSystemUi" />
+
+        <TextView
+            android:id="@+id/tokenTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:gravity="start"
+            android:text=""
+            android:textColor="@color/white"
+            android:textSize="@dimen/size_12sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintSystemUi"
+            tools:text="f4fd55d5s5" />
+
+        <TextView
+            android:id="@+id/hintDeleteTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/is_8dp"
+            android:gravity="center_horizontal"
+            android:text="@string/click_delete"
+            android:textColor="@color/red"
+            android:textSize="@dimen/size_12sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintSystemUi" />
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

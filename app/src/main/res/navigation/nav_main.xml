@@ -289,5 +289,17 @@
         <action
             android:id="@+id/action_serverFragment_to_mainFragment"
             app:destination="@id/mainFragment" />
+        <action
+            android:id="@+id/action_serverFragment_to_usersKtorFragment"
+            app:destination="@id/usersKtorFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/usersKtorFragment"
+        android:name="ru.vk.myproject.ui.server.UsersKtorFragment"
+        android:label="fragment_ktor_users"
+        tools:layout="@layout/fragment_ktor_users" >
+        <action
+            android:id="@+id/action_usersKtorFragment_to_serverFragment"
+            app:destination="@id/serverFragment" />
     </fragment>
 </navigation>

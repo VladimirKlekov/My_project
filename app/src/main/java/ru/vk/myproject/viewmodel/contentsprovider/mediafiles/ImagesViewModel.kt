@@ -26,9 +26,7 @@ class ImagesViewModel @Inject constructor(
 
     fun loadGallery() {
         viewModelScope.launch {
-
             val rawPhotos = repository.loadImagesFromMediaStore()
-
 
             val groupedList = withContext(Dispatchers.Default) {
                 groupPhotosByDate(rawPhotos)

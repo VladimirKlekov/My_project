@@ -71,4 +71,9 @@
     <string name="hint_server">Можно ввести любой логин и пароль</string>
     <string name="response_server">Ответ от сервера</string>
     <string name="user_registration">Регистрация пользователя</string>
+    <string name="data_ktor_bd">Получение данных API через сервер KTOR из базы данных</string>
+    <string name="token_shared_preferences">Токен из SharedPreferences</string>
+    <string name="list_users">Список пользователей</string>
+    <string name="id">Id</string>
+    <string name="click_delete">Нажми для удаления</string>
 </resources>

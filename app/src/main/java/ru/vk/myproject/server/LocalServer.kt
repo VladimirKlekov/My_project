@@ -1,6 +1,5 @@
 package ru.vk.myproject.server
 
-
 import android.util.Log
 import io.ktor.server.application.ServerReady
 import io.ktor.server.cio.*
@@ -12,7 +11,6 @@ import io.ktor.server.request.receive
 import io.ktor.server.application.install
 import io.ktor.serialization.gson.gson
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.forEach
 import ru.vk.myproject.dao.UserDaoKtor
 import ru.vk.myproject.dto.Test
 import ru.vk.myproject.dto.TokenKtor
@@ -24,8 +22,10 @@ import javax.inject.Singleton
 
 @Singleton
 class LocalKtorServer @Inject constructor(private val userDaoKtor: UserDaoKtor) {
-    private var server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>? = null
+    private var server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>? =
+        null
     private val port: Int = 8080
+
     @Volatile
     var isRunning: Boolean = false
         private set
@@ -48,22 +48,31 @@ class LocalKtorServer @Inject constructor(private val userDaoKtor: UserDaoKtor) 
 
                 routing {
                     post("/test") {
-                        val requestData = call.receive<Test>()
+                        call.receive<Test>()
                         call.respond(Test("Сервер запущен на порту $port"))
                     }
-                    post("/users/add"){
+                    post("/users/add") {
                         val receiveUser = call.receive<UserKtor>()
                         val tokenSr = UUID.randomUUID().toString()
                         val newUser = UserEntityKtor(
-                            id= receiveUser.id,
+                            id = receiveUser.id,
                             login = receiveUser.login,
                             password = receiveUser.password,
                             token = tokenSr
                         )
 
                         userDaoKtor.insertUser(newUser)
-
-                       call.respond(TokenKtor(tokenSr))
+                        call.respond(TokenKtor(tokenSr))
+                    }
+                    get("/users") {
+                        val listUsers = userDaoKtor.getAllUsers().first()
+                        call.respond(listUsers)
+                    }
+                    delete("/users/delete{id}") {
+                        val deleteUserId = call.parameters["id"]?.toInt()
+                        if (deleteUserId != null) {
+                            userDaoKtor.deleteUser(deleteUserId)
+                        }
                     }
 
                 }

@@ -1,6 +1,8 @@
 package ru.vk.myproject.repository.server
 
 import android.content.Context
+import androidx.lifecycle.MutableLiveData
+import contacts.core.entities.Contact
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -21,6 +23,7 @@ class ServerRepositoryImpl @Inject constructor(
 ) :
     ServerRepository {
     private val tokenStorage: TokenStorage = TokenStorage(context)
+    val successfulRegistration = MutableLiveData<Boolean>()
 
     override suspend fun getTest(): String = withContext(Dispatchers.IO) {
         try {
@@ -32,30 +35,20 @@ class ServerRepositoryImpl @Inject constructor(
         }
     }
 
-    override fun getAllUsers(): Flow<List<UserKtor>> {
-        TODO("Not yet implemented")
-    }
 
     override suspend fun insertUser(userKtor: UserKtor) {
         try {
             val user = apiClient.getService().insertUser(userKtor)
-            tokenStorage.saveAccessToken(user.token)
+            if(user.token.isNotEmpty()) {
+                tokenStorage.saveAccessToken(user.token)
+                successfulRegistration.value = true
+            }else{
+                successfulRegistration.value = false
+            }
 
         } catch (e: Exception) {
             e.printStackTrace()
         }
-    }
-
-    override suspend fun updateUser(userKtor: UserKtor) {
-        TODO("Not yet implemented")
-    }
-
-    override suspend fun deleteUser(userKtor: UserKtor) {
-        TODO("Not yet implemented")
-    }
-
-    override suspend fun getUserById(userId: Int): UserKtor? {
-        TODO("Not yet implemented")
     }
 
     override suspend fun getLocalIpAddress(): String? = withContext(Dispatchers.IO) {

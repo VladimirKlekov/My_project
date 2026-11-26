@@ -2,8 +2,6 @@ package ru.vk.myproject.ui.server
 
 import android.content.res.ColorStateList
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -17,15 +15,12 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.time.delay
 import kotlinx.coroutines.withContext
 import ru.vk.myproject.R
 import ru.vk.myproject.databinding.FragmentServerBinding
 import ru.vk.myproject.dto.UserKtor
 import ru.vk.myproject.server.LocalKtorServer
 import ru.vk.myproject.viewmodel.server.ServerViewModel
-import java.net.Inet4Address
-import java.net.NetworkInterface
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -38,12 +33,7 @@ class ServerFragment : Fragment() {
     @Inject
     lateinit var localServer: LocalKtorServer
 
-//    private val localServer = LocalKtorServer(port = 8080)
     private val viewModel: ServerViewModel by viewModels()
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -68,14 +58,13 @@ class ServerFragment : Fragment() {
         }
 
 
-
-
-
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+
 
         binding.startServerButton.setOnClickListener {
             viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
@@ -95,16 +84,25 @@ class ServerFragment : Fragment() {
 
         }
 
+
         binding.sinInButton.setOnClickListener {
             val loginFr = binding.loginTextView.text.toString()
             val passwordFr = binding.passwordTextView.text.toString()
             val userKtor = UserKtor(
                 id = 0,
-                login=loginFr,
+                login = loginFr,
                 password = passwordFr,
                 token = ""
             )
             viewModel.insertUser(userKtor)
+            viewModel.successfulRegistration.observe(viewLifecycleOwner) {
+                if (it == true) {
+                    Toast.makeText(requireContext(), "Регистарция успешна", Toast.LENGTH_SHORT).show()
+                    findNavController().navigate(R.id.action_serverFragment_to_usersKtorFragment)
+                } else {
+                    Toast.makeText(requireContext(), "Отказано в доступе", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
 
 
@@ -115,7 +113,6 @@ class ServerFragment : Fragment() {
             findNavController().navigate(R.id.action_serverFragment_to_mainFragment)
         }
     }
-
 
 
     override fun onDestroy() {
