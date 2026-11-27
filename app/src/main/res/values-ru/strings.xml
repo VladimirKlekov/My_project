@@ -76,4 +76,7 @@
     <string name="list_users">Список пользователей</string>
     <string name="id">Id</string>
     <string name="click_delete">Нажми для удаления</string>
+    <string name="okhttp_retrofit">OkHttp + Retrofit</string>
+    <string name="okhttp_request">okhttp запрос</string>
+    <string name="retrofit">Retrofit</string>
 </resources>

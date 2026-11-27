@@ -87,6 +87,12 @@ class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener
                 return true
             }
 
+            R.id.okhttpRetrofitItemMenu -> {
+                findNavController().navigate(R.id.action_mainFragment_to_okhttpRetrofitFragment)
+                drawerLayout.closeDrawer(GravityCompat.START)
+                return true
+            }
+
             R.id.lifeCycleItemMenu -> {
                 val intent = Intent(requireContext(), LifeCycleActivity::class.java)
                 startActivity(intent)

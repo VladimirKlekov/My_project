@@ -28,6 +28,9 @@
         <action
             android:id="@+id/action_mainFragment_to_serverFragment"
             app:destination="@id/serverFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_okhttpRetrofitFragment"
+            app:destination="@id/okhttpRetrofitFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
@@ -301,5 +304,14 @@
         <action
             android:id="@+id/action_usersKtorFragment_to_serverFragment"
             app:destination="@id/serverFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/okhttpRetrofitFragment"
+        android:name="ru.vk.myproject.ui.okhttpRetrofit.OkhttpRetrofitFragment"
+        android:label="fragment_okhttp_retrofit"
+        tools:layout="@layout/fragment_okhttp_retrofit" >
+        <action
+            android:id="@+id/action_okhttpRetrofitFragment_to_mainFragment"
+            app:destination="@id/mainFragment" />
     </fragment>
 </navigation>

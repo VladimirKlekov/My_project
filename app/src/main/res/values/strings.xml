@@ -75,6 +75,9 @@
     <string name="list_users">List users.</string>
     <string name="id">Id</string>
     <string name="click_delete">Click to delete</string>
+    <string name="okhttp_retrofit"> OkHttp + Retrofit</string>
+    <string name="okhttp_request"> okhttp request</string>
+    <string name="retrofit"> Retrofit</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

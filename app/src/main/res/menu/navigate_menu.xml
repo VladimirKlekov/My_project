@@ -22,6 +22,11 @@
         android:title="@string/server" />
 
     <item
+        android:id="@+id/okhttpRetrofitItemMenu"
+        android:icon="@drawable/ic_okhttp_24"
+        android:title="@string/okhttp_retrofit" />
+
+    <item
         android:id="@+id/mapItemMenu"
         android:icon="@drawable/ic_map_24"
         android:title="@string/map" />

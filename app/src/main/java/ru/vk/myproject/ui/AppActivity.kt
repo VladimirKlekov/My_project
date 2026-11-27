@@ -83,6 +83,7 @@ class AppActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
+                R.id.okhttpRetrofitFragment,
                 R.id.usersKtorFragment,
                 R.id.serverFragment,
                 R.id.coroutinesFragment,
