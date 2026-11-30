@@ -104,6 +104,9 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-kotlinx-serialization:3.0.0")
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("com.squareup.okhttp3:logging-interceptor:5.5.1")
+
+    //koin
+    implementation("io.insert-koin:koin-android:4.2.2")
 }
 
 

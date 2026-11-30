@@ -31,6 +31,9 @@
         <action
             android:id="@+id/action_mainFragment_to_okhttpRetrofitFragment"
             app:destination="@id/okhttpRetrofitFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_koinFragment"
+            app:destination="@id/koinFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
@@ -312,6 +315,15 @@
         tools:layout="@layout/fragment_okhttp_retrofit" >
         <action
             android:id="@+id/action_okhttpRetrofitFragment_to_mainFragment"
+            app:destination="@id/mainFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/koinFragment"
+        android:name="ru.vk.myproject.ui.koin.KoinFragment"
+        android:label="fragment_koin"
+        tools:layout="@layout/fragment_koin" >
+        <action
+            android:id="@+id/action_koinFragment_to_mainFragment"
             app:destination="@id/mainFragment" />
     </fragment>
 </navigation>

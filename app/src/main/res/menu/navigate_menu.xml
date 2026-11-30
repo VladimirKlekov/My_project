@@ -27,6 +27,11 @@
         android:title="@string/okhttp_retrofit" />
 
     <item
+        android:id="@+id/koinItemMenu"
+        android:icon="@drawable/ic_koin_24"
+        android:title="@string/koin" />
+
+    <item
         android:id="@+id/mapItemMenu"
         android:icon="@drawable/ic_map_24"
         android:title="@string/map" />
