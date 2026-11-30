@@ -19,14 +19,26 @@ class OkhttpRetrofitViewModel @Inject constructor(private val repository: Okhttp
     private val _testData = MutableStateFlow<OkHttpClientTest?>(null)
     val testData: StateFlow<OkHttpClientTest?> = _testData.asStateFlow()
 
+    private val _retrofitData = MutableStateFlow<String?>(null)
+    val retrofitData: StateFlow<String?> = _retrofitData.asStateFlow()
 
     fun loadData() {
         viewModelScope.launch {
             repository.createOkHttpClient()
                 .onSuccess { data -> _testData.value = data }
-                .onFailure { error -> Log.e("ViewModel", "Ошибка: ${error.message}") }
+                .onFailure { error -> Log.e("ViewModel", "Ошибка OkHttpClientTest: ${error.message}") }
+        }}
+
+        fun loadDataRetrofit(){
+            viewModelScope.launch {
+                repository.createOkHttpClientRetrofit()
+                    .onSuccess { data -> _retrofitData.value = data }
+                    .onFailure { error -> Log.e("ViewModel", "Ошибка Retrofit: ${error.message}") }
+            }
         }
-    }
+
+
+
 }
 
 

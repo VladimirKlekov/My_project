@@ -7,6 +7,8 @@ import kotlinx.coroutines.withContext
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import retrofit2.Retrofit
+import ru.vk.myproject.api.HelloWorldApi
 import ru.vk.myproject.interfeses.okhttpRetrofit.OkhttpRetrofitRepository
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -80,12 +82,33 @@ class OkhttpRetrofitRepositoryImpl @Inject constructor(
                         )
 
                     }
-
                     Result.success(test)
+
                 }
             } catch (e: Exception) {
                 Result.failure(e)
 
             }
         }
+
+    override suspend fun createOkHttpClientRetrofit(): Result<String> =
+        withContext(Dispatchers.IO) {
+            try {
+                val retrofitClient = OkHttpClient.Builder()
+                    .build()
+                val retrofit = Retrofit.Builder()
+                    .baseUrl("https://publicobject.com/") // Обязательно с '/' на конце!
+                    .client(retrofitClient)
+                    .build() // GsonConverterFactory не нужен, если читаем обычный текст
+
+                val api = retrofit.create(HelloWorldApi::class.java)
+                val text = api.getHelloWorld().string()
+                Result.success(text)
+            } catch (e: Exception) {
+                Result.failure(e)
+
+            }
+        }
+
+
 }
