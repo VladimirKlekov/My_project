@@ -99,6 +99,12 @@ class MainFragment : Fragment(), NavigationView.OnNavigationItemSelectedListener
                 return true
             }
 
+            R.id.rxJavaItemMenu -> {
+                findNavController().navigate(R.id.action_mainFragment_to_rxJavaFragment)
+                drawerLayout.closeDrawer(GravityCompat.START)
+                return true
+            }
+
             R.id.lifeCycleItemMenu -> {
                 val intent = Intent(requireContext(), LifeCycleActivity::class.java)
                 startActivity(intent)

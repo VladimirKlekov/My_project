@@ -80,6 +80,7 @@
     <string name="retrofit"> Retrofit</string>
     <string name="test_interceptor"> Test Interceptor</string>
     <string name="koin">Koin</string>
+    <string name="rx_java">Rx Java</string>
 
 
 </resources>

@@ -34,6 +34,9 @@
         <action
             android:id="@+id/action_mainFragment_to_koinFragment"
             app:destination="@id/koinFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_rxJavaFragment"
+            app:destination="@id/rxJavaFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
@@ -324,6 +327,15 @@
         tools:layout="@layout/fragment_koin" >
         <action
             android:id="@+id/action_koinFragment_to_mainFragment"
+            app:destination="@id/mainFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/rxJavaFragment"
+        android:name="ru.vk.myproject.ui.rxJava.RxJavaFragment"
+        android:label="fragment_rx_java"
+        tools:layout="@layout/fragment_rx_java" >
+        <action
+            android:id="@+id/action_rxJavaFragment_to_mainFragment"
             app:destination="@id/mainFragment" />
     </fragment>
 </navigation>

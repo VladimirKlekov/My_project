@@ -107,6 +107,17 @@ dependencies {
 
     //koin
     implementation("io.insert-koin:koin-android:4.2.2")
+
+    //rx java
+    // Ядро RxJava 3
+    implementation("io.reactivex.rxjava3:rxjava:3.1.12")
+    // Поддержка главного потока Android (AndroidSchedulers.mainThread())
+    implementation("io.reactivex.rxjava3:rxandroid:3.0.2")
+    //Kotlin-расширения
+    implementation("io.reactivex.rxjava3:rxkotlin:3.0.1")
+
+    //
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.1")
 }
 
 
