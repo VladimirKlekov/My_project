@@ -110,6 +110,11 @@
             android:exported="false"
             android:theme="@style/AppTheme.Light"
             android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name=".service.BackgroundService"
+            android:enabled="true"
+            android:exported="false" />
     </application>
 
 </manifest>

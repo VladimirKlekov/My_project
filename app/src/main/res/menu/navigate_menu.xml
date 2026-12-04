@@ -33,8 +33,13 @@
 
     <item
         android:id="@+id/rxJavaItemMenu"
-        android:icon="@drawable/ic_koin_24"
+        android:icon="@drawable/ic_rx_java_24"
         android:title="@string/rx_java" />
+
+    <item
+        android:id="@+id/serviceItemMenu"
+        android:icon="@drawable/ic_service_24"
+        android:title="@string/service" />
 
     <item
         android:id="@+id/mapItemMenu"

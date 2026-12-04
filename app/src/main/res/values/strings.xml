@@ -81,6 +81,11 @@
     <string name="test_interceptor"> Test Interceptor</string>
     <string name="koin">Koin</string>
     <string name="rx_java">Rx Java</string>
+    <string name="service">Service</string>
+    <string name="background_service">Background Service</string>
+    <string name="foreground_service">Foreground Service</string>
+    <string name="bound_service">Bound Service</string>
+    <string name="service_response">The services response</string>
 
 
 </resources>

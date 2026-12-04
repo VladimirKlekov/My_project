@@ -37,6 +37,9 @@
         <action
             android:id="@+id/action_mainFragment_to_rxJavaFragment"
             app:destination="@id/rxJavaFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_serviceFragment"
+            app:destination="@id/serviceFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
@@ -336,6 +339,15 @@
         tools:layout="@layout/fragment_rx_java" >
         <action
             android:id="@+id/action_rxJavaFragment_to_mainFragment"
+            app:destination="@id/mainFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/serviceFragment"
+        android:name="ru.vk.myproject.ui.service.ServiceFragment"
+        android:label="fragment_service"
+        tools:layout="@layout/fragment_service" >
+        <action
+            android:id="@+id/action_serviceFragment_to_mainFragment"
             app:destination="@id/mainFragment" />
     </fragment>
 </navigation>
