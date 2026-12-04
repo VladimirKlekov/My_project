@@ -39,6 +39,8 @@ class AppActivity : AppCompatActivity() {
         permissionManager = PermissionManager(this, this)
 
         permissionManager.request(
+            Manifest.permission.FOREGROUND_SERVICE,
+            Manifest.permission.FOREGROUND_SERVICE_DATA_SYNC,
             Manifest.permission.CAMERA,
             Manifest.permission.READ_EXTERNAL_STORAGE,
             Manifest.permission.READ_MEDIA_IMAGES,
